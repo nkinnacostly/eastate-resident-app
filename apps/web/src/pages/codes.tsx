@@ -52,8 +52,8 @@ export function Codes() {
     <>
       <PageHead
         title="Codes"
-        blurb="Codes issued at this estate. Revoking one stops it working at the gate — guards pick the change up on their next sync, which is why revocation is not instant at an offline gate."
-        right={<HeadActions estate={activeEstate?.estate_name ?? '—'} />}
+        blurb="Codes issued at this estate. Revoking one stops it working at the gate. Guards pick the change up on their next sync, which is why revocation is not instant at an offline gate."
+        right={<HeadActions estate={activeEstate?.estate_name ?? ''} />}
       />
 
       {note ? (

@@ -25,7 +25,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
       <div className="text-[10.5px] font-extrabold tracking-label text-muted">{label}</div>
-      <div className="mt-1 break-words text-[13px] font-semibold">{children ?? '—'}</div>
+      <div className="mt-1 break-words text-[13px] font-semibold">{children ?? 'Not recorded'}</div>
     </div>
   );
 }
@@ -150,7 +150,7 @@ export function GuardProfile() {
       <div className="flex items-center justify-between">
         {back}
         <div className="flex items-center gap-2">
-          <HeadActions estate={activeEstate?.estate_name ?? '—'} />
+          <HeadActions estate={activeEstate?.estate_name ?? ''} />
         </div>
       </div>
 
@@ -198,7 +198,7 @@ export function GuardProfile() {
             <Field label="PHONE">{p.phone}</Field>
             <Field label="SIGN-IN EMAIL">{p.email}</Field>
             <Field label="LAST SIGNED IN">
-              {p.last_sign_in_at ? ago(p.last_sign_in_at) : 'Never — the account may not have been handed over'}
+              {p.last_sign_in_at ? ago(p.last_sign_in_at) : 'Never (the account may not have been handed over)'}
             </Field>
             <Field label="LAST AT THE GATE">
               {p.last_verification_at ? ago(p.last_verification_at) : 'No verifications yet'}
@@ -244,7 +244,7 @@ export function GuardProfile() {
             return (
               <div key={s.shift_id} className={`${SHIFT_COLS} items-center border-t border-hair px-4 py-3`}>
                 <span className="text-[12.5px]">{dayTime(s.started_at)}</span>
-                <span className="text-[12.5px] text-muted">{s.ended_at ? dayTime(s.ended_at) : '—'}</span>
+                <span className="text-[12.5px] text-muted">{s.ended_at ? dayTime(s.ended_at) : 'Not yet'}</span>
                 <span className="text-[12.5px] font-bold">
                   {duration((end - new Date(s.started_at).getTime()) / 1000)}
                 </span>
@@ -281,7 +281,7 @@ export function GuardProfile() {
                 {outcomeLabel(e.outcome, e.reject_reason)}
               </span>
               <span className="truncate text-[12.5px] text-muted">
-                {e.host_name ? `${e.host_name}${e.host_unit ? ` · ${e.host_unit}` : ''}` : '—'}
+                {e.host_name ? `${e.host_name}${e.host_unit ? ` · ${e.host_unit}` : ''}` : ''}
               </span>
               <span className="flex justify-end gap-1.5">
                 {isFlagged(e) ? <Chip tone="bad">Flagged</Chip> : null}

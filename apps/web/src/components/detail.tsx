@@ -51,7 +51,7 @@ export function Field({ label, children }: { label: string; children?: ReactNode
   return (
     <div className="min-w-0">
       <div className="text-[10.5px] font-extrabold tracking-label text-muted">{label}</div>
-      <div className="mt-1 break-words text-[13px] font-semibold">{children ?? '—'}</div>
+      <div className="mt-1 break-words text-[13px] font-semibold">{children ?? 'Not recorded'}</div>
     </div>
   );
 }
@@ -108,7 +108,7 @@ export function ShiftTable({ shifts, showEstate }: { shifts: ShiftItem[]; showEs
             <div key={s.shift_id ?? i} className={`${cols} items-center border-t border-hair px-4 py-3`}>
               {showEstate ? <span className="truncate text-[12.5px] font-bold">{s.estate_name}</span> : null}
               <span className="text-[12.5px]">{dayTime(s.started_at)}</span>
-              <span className="text-[12.5px] text-muted">{s.ended_at ? dayTime(s.ended_at) : '—'}</span>
+              <span className="text-[12.5px] text-muted">{s.ended_at ? dayTime(s.ended_at) : 'Not yet'}</span>
               <span className="text-[12.5px] font-bold">
                 {duration((end - new Date(s.started_at).getTime()) / 1000)}
               </span>
@@ -150,10 +150,10 @@ export function GateEventTable({ events, showEstate }: { events: GateEvent[]; sh
             <span className="text-[12.5px] text-muted">{dayTime(e.verified_at)}</span>
             <span className="truncate text-[13px] font-semibold">{outcomeLabel(e.outcome, e.reject_reason)}</span>
             <span className="truncate text-[12.5px] text-muted">
-              {e.host_name ? `${e.host_name}${e.host_unit ? ` · ${e.host_unit}` : ''}` : '—'}
+              {e.host_name ? `${e.host_name}${e.host_unit ? ` · ${e.host_unit}` : ''}` : ''}
             </span>
             <span className="truncate text-[12.5px] text-muted">
-              {showEstate ? e.estate_name : (e.guard_name ?? '—')}
+              {showEstate ? e.estate_name : (e.guard_name ?? '')}
             </span>
             <span className="flex justify-end gap-1.5">
               {e.flagged ? <Chip tone="bad">Flagged</Chip> : null}

@@ -91,7 +91,7 @@ describe('DataTable', () => {
     renderAt('/houses/h1');
     expect(names()).toHaveLength(10);
     expect(names()[0]).toBe('Resident 01');
-    expect(screen.getByText('Showing 1–10 of 25')).toBeTruthy();
+    expect(screen.getByText('Showing 1 to 10 of 25')).toBeTruthy();
     expect(search()).toBe('');
   });
 
@@ -124,7 +124,7 @@ describe('DataTable', () => {
     await user.type(screen.getByPlaceholderText('Search residents'), 'ADA');
     expect(search()).toBe('?q=ADA');
     expect(names()).toEqual(['Ada Okafor']);
-    expect(screen.getByText('Showing 1–1 of 1 (filtered from 25)')).toBeTruthy();
+    expect(screen.getByText('Showing 1 to 1 of 1 (filtered from 25)')).toBeTruthy();
   });
 
   it('searches phone numbers too, but never a column that opted out', async () => {
@@ -165,7 +165,7 @@ describe('DataTable', () => {
 
   it('moves a page past the end to the last real page', async () => {
     renderAt('/houses/h1?page=99');
-    expect(await screen.findByText('Showing 21–25 of 25')).toBeTruthy();
+    expect(await screen.findByText('Showing 21 to 25 of 25')).toBeTruthy();
     expect(search()).toBe('?page=3');
   });
 

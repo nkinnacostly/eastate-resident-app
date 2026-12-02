@@ -173,7 +173,7 @@ export function HouseImport({
     if (!rows) return '';
     const body = hasHeader ? rows.slice(1) : rows;
     const v = (body[0]?.[col] ?? '').trim();
-    return v ? ` — ${v.length > 18 ? `${v.slice(0, 18)}…` : v}` : '';
+    return v ? ` (${v.length > 18 ? `${v.slice(0, 18)}…` : v})` : '';
   };
 
   return (
@@ -182,7 +182,7 @@ export function HouseImport({
         <div>
           <div className="text-[14px] font-extrabold">Import the estate roll</div>
           <div className="mt-1 max-w-[62ch] text-[12px] leading-[1.55] text-muted">
-            Any CSV with one row per house. It does not have to match a particular format — we
+            Any CSV with one row per house. It does not have to match a particular format. We
             work out which column is which and show you before anything is created, and you can
             correct it.
           </div>
@@ -244,7 +244,7 @@ export function HouseImport({
                   }
                   className={select}
                 >
-                  <option value="">— not in this file —</option>
+                  <option value="">Not in this file</option>
                   {labels.map((h, col) => (
                     <option key={col} value={col}>
                       {h}
@@ -297,10 +297,10 @@ export function HouseImport({
                 >
                   <span className="truncate font-bold">{h.house_number}</span>
                   <span className="truncate">
-                    {h.landlord_name ?? <span className="text-muted">—</span>}
+                    {h.landlord_name ?? <span className="text-muted">None</span>}
                   </span>
-                  <span className="truncate text-muted">{h.landlord_phone ?? '—'}</span>
-                  <span className="truncate text-muted">{h.landlord_email ?? '—'}</span>
+                  <span className="truncate text-muted">{h.landlord_phone ?? 'None'}</span>
+                  <span className="truncate text-muted">{h.landlord_email ?? 'None'}</span>
                 </div>
               ))
             )}
@@ -350,13 +350,13 @@ export function HouseImport({
 
           <div className="mt-2 text-[12px] leading-[1.55] text-lime-ink">
             {counts.duplicate > 0
-              ? 'Houses already on the roll were left exactly as they were — no code was changed, so anything already handed out still works. Their existing codes are in the download.'
+              ? 'Houses already on the roll were left exactly as they were. No code was changed, so anything already handed out still works. Their existing codes are in the download.'
               : 'Each house has its own code. A resident needs the estate code and their house code to join.'}
           </div>
 
           {counts.failed > 0 ? (
             <div className="mt-2 text-[12px] text-coral-ink">
-              Importing the same file again will create the failed rows — nothing was written for
+              Importing the same file again will create the failed rows. Nothing was written for
               them, and the houses that succeeded will simply report as duplicates.
             </div>
           ) : null}

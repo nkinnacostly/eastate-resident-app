@@ -147,7 +147,7 @@ export function SettlementCard({
     } catch (e) {
       setError(
         (e as Error).message.includes('turn_off_dues_first')
-          ? 'Stop collecting dues first — set “Billed to” to “Not collecting dues”, then remove the account.'
+          ? 'Stop collecting dues first: set “Billed to” to “Not collecting dues”, then remove the account.'
           : (e as Error).message,
       );
     } finally {
@@ -175,7 +175,7 @@ export function SettlementCard({
           </div>
           <p className="mt-2 max-w-prose text-[12.5px] leading-[19px] text-muted">
             Residents pay straight into this account. The money goes from their card to your
-            bank — it never passes through us, and there is nothing for us to release or
+            bank. It never passes through us, and there is nothing for us to release or
             delay.
           </p>
         </div>
@@ -193,7 +193,7 @@ export function SettlementCard({
           </div>
           <p className="mt-1 max-w-prose text-[12.5px] leading-[19px] text-muted">
             Payments are running on Flutterwave test keys. A real bank account cannot be added
-            yet — the bank lookup only knows Flutterwave&apos;s sandbox, so any real account is
+            yet. The bank lookup only knows Flutterwave&apos;s sandbox, so any real account is
             rejected no matter how correct it is. To try the flow, use Access Bank / 0690000032
             in Nigeria. Nothing here moves real money until the live keys are deployed.
           </p>
@@ -209,7 +209,7 @@ export function SettlementCard({
           {!current?.account_verified ? (
             <p className="mt-2 max-w-prose text-[12px] leading-[18px] text-muted">
               Our payment provider offers no account-name check for South African accounts, so
-              this could not be confirmed with the bank. Please make sure it is exactly right — a
+              this could not be confirmed with the bank. Please make sure it is exactly right. A
               wrong number here sends the estate&apos;s money somewhere else.
             </p>
           ) : null}

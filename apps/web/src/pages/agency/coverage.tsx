@@ -56,7 +56,7 @@ export function AgencyCoverage() {
     <>
       <PageHead
         title="Coverage"
-        blurb="Your estates, the hours your officers worked at each, and how entries went. Counts only — an estate's visitor and resident records stay with the estate."
+        blurb="Your estates, the hours your officers worked at each, and how entries went. Counts only. An estate's visitor and resident records stay with the estate."
       />
 
       {error ? (
@@ -90,8 +90,8 @@ export function AgencyCoverage() {
           <Empty>Loading…</Empty>
         ) : rows.length === 0 ? (
           <Empty>
-            No estates yet. Estates appear here once a contract with your agency is set up
-            — you cannot contract yourself in, by design.
+            No estates yet. Estates appear here once a contract with your agency is set up.
+            You cannot contract yourself in, by design.
           </Empty>
         ) : (
           rows.map((r) => (

@@ -96,7 +96,7 @@ export default function Check() {
                 may be old, this one says there are no answers. Showing both
                 would bury the one the guard has to act on. */}
             <WarnBanner>
-              Last in contact {minutes(poolAgeSeconds)} — longer than a code stays valid, so
+              Last in contact {minutes(poolAgeSeconds)}. That is longer than a code stays valid, so
               every code on this phone has expired. Get signal and sync before checking anyone in.
             </WarnBanner>
           </View>

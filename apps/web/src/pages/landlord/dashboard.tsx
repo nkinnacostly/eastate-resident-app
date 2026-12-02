@@ -108,7 +108,7 @@ export function LandlordDashboard() {
     <>
       <PageHead
         title="Your properties"
-        blurb="Every house recorded against your email address, across every estate — what is owed on each, and what you have already paid."
+        blurb="Every house recorded against your email address, across every estate: what is owed on each, and what you have already paid."
         right={
           <div className="text-[12.5px] text-muted">
             {session?.user.email}
@@ -146,7 +146,7 @@ export function LandlordDashboard() {
           <p className="mt-2 max-w-prose text-[13px] leading-[20px] text-muted">
             No house lists <strong className="text-ink">{session?.user.email}</strong> as its
             landlord. The estate office records who owns each house, so if this looks wrong ask
-            them to check the address they have for you — it has to match this one exactly.
+            them to check the address they have for you. It has to match this one exactly.
           </p>
         </Card>
       ) : (

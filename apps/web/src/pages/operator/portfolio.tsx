@@ -45,7 +45,7 @@ function VolumeChart({ days }: { days: VolumeDay[] }) {
             return (
               <div key={d.day} className="flex flex-1 flex-col items-center gap-2">
                 <div
-                  title={`${dayLabel(d.day)} — ${count(d.verifications)} verifications`}
+                  title={`${dayLabel(d.day)}: ${count(d.verifications)} verifications`}
                   style={{ height: `${Math.max(2, (d.verifications / peak) * 140)}px` }}
                   className={`w-full rounded-[6px] ${
                     last ? 'bg-ink' : isWeekend(d.day) ? 'bg-lime' : 'bg-[#e2e8ee]'
@@ -93,7 +93,7 @@ function attentionItems(estates: OperatorEstate[]) {
   if (noAdmin.length) {
     items.push({
       title: noAdmin.length === 1 ? 'Onboarding stalled' : `${noAdmin.length} onboardings stalled`,
-      body: `${noAdmin.map((e) => e.name).join(', ')} — no admin account, so nothing can reach the gate yet.`,
+      body: `${noAdmin.map((e) => e.name).join(', ')}: no admin account, so nothing can reach the gate yet.`,
       tone: 'bad',
     });
   }
@@ -102,7 +102,7 @@ function attentionItems(estates: OperatorEstate[]) {
   if (neverUsed.length) {
     items.push({
       title: 'No houses yet',
-      body: `${neverUsed.map((e) => e.name).join(', ')} — the admin has signed up but added no houses, so residents cannot join.`,
+      body: `${neverUsed.map((e) => e.name).join(', ')}: the admin has signed up but added no houses, so residents cannot join.`,
       tone: 'plain',
     });
   }
@@ -111,7 +111,7 @@ function attentionItems(estates: OperatorEstate[]) {
   if (flagged.length) {
     items.push({
       title: `${flagged.reduce((n, e) => n + e.flagged_30d, 0)} flagged entries`,
-      body: `${flagged.map((e) => `${e.name} (${e.flagged_30d})`).join(', ')} — a guard admitted a code the phone could not resolve.`,
+      body: `${flagged.map((e) => `${e.name} (${e.flagged_30d})`).join(', ')}: a guard admitted a code the phone could not resolve.`,
       tone: 'bad',
     });
   }
@@ -120,7 +120,7 @@ function attentionItems(estates: OperatorEstate[]) {
   if (quiet.length) {
     items.push({
       title: 'Quiet gates',
-      body: `${quiet.map((e) => e.name).join(', ')} — residents on file but no verification in 30 days.`,
+      body: `${quiet.map((e) => e.name).join(', ')}: residents on file but no verification in 30 days.`,
       tone: 'plain',
     });
   }
@@ -188,12 +188,12 @@ export function Portfolio() {
       ) : null}
 
       <div className="mt-6 grid grid-cols-4 gap-3">
-        <Stat label="ESTATES LIVE" value={loading ? '—' : count(stats?.estates_live)} />
-        <Stat label="VERIFIED · 30D" value={loading ? '—' : count(stats?.verifications_30d)} />
-        <Stat label="RESIDENTS" value={loading ? '—' : count(stats?.residents_total)} />
+        <Stat label="ESTATES LIVE" value={loading ? '…' : count(stats?.estates_live)} />
+        <Stat label="VERIFIED · 30D" value={loading ? '…' : count(stats?.verifications_30d)} />
+        <Stat label="RESIDENTS" value={loading ? '…' : count(stats?.residents_total)} />
         <Stat
           label="FLAGGED · 30D"
-          value={loading ? '—' : count(stats?.flagged_30d)}
+          value={loading ? '…' : count(stats?.flagged_30d)}
           tone={stats?.flagged_30d ? 'bad' : undefined}
         />
       </div>
@@ -276,7 +276,7 @@ export function Portfolio() {
             </div>
             <div className="mt-2.5 text-[12px] leading-[1.55] text-muted-2">
               Codes never appear on this dashboard. You can see that a verification happened, at
-              which estate and when — never the characters a resident sent to their visitor. That
+              which estate and when, but never the characters a resident sent to their visitor. That
               boundary is what lets an estate hand you its audit trail.
             </div>
           </Card>

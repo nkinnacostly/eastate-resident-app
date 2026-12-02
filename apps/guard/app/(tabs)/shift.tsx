@@ -60,7 +60,7 @@ export default function Shift() {
           <View className="mt-4">
             <WarnBanner>
               {queued} {queued === 1 ? 'verification is' : 'verifications are'} queued. Do not sign
-              out on a dead battery — they live on this phone until they upload.
+              out on a dead battery. They live on this phone until they upload.
             </WarnBanner>
           </View>
         ) : null}
@@ -69,7 +69,7 @@ export default function Shift() {
           <View className="mt-4">
             <WarnBanner>
               {stranded} {stranded === 1 ? 'verification belongs' : 'verifications belong'} to
-              another guard and cannot be uploaded from this account — the estate would be told the
+              another guard and cannot be uploaded from this account, because the estate would be told the
               wrong officer made the call. They upload when that guard next signs in on this phone.
             </WarnBanner>
           </View>
@@ -101,7 +101,7 @@ export default function Shift() {
         <Card className="mt-6 p-4">
           <Text className="font-jk text-sub text-muted">
             A stale pool still admits. Refusing to verify on old data would turn a network outage
-            into a gate outage — every check is logged with how old the pool was.
+            into a gate outage. Every check is logged with how old the pool was.
           </Text>
         </Card>
 

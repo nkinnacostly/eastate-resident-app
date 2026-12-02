@@ -32,7 +32,7 @@ export function Flagged() {
       <PageHead
         title="Flagged entries"
         blurb="Codes a guard admitted without a match, usually because the gate had no signal. Each one carries the guard's name and the time from their device."
-        right={<HeadActions estate={activeEstate?.estate_name ?? '—'} />}
+        right={<HeadActions estate={activeEstate?.estate_name ?? ''} />}
       />
 
       <div className="mt-6 grid grid-cols-3 gap-3">
@@ -56,7 +56,7 @@ export function Flagged() {
                 <div>
                   <div className="flex items-center gap-2.5">
                     <span className="text-[19px] font-extrabold tracking-code">
-                      {e.code ?? '—'}
+                      {e.code ?? 'No code'}
                     </span>
                     <Chip tone="bad">FLAGGED</Chip>
                   </div>
@@ -80,7 +80,7 @@ export function Flagged() {
       <Card className="mt-4 p-4">
         <p className="text-[12.5px] leading-[19px] text-muted">
           Accepting or escalating a flagged entry is not built yet. Verification records are
-          append-only, so a decision needs its own table rather than an edit to the event — which
+          append-only, so a decision needs its own table rather than an edit to the event, which
           would destroy the very record an admin is reviewing.
         </p>
       </Card>

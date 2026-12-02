@@ -102,7 +102,7 @@ export function LandlordHouse() {
         <FieldCard title="DUES TERMS">
           <Field label="WHO PAYS">
             {h.dues_payer === 'landlord'
-              ? 'You — one bill for the house'
+              ? 'You: one bill for the house'
               : residentsPay
                 ? 'Each resident pays their own'
                 : 'The estate does not collect dues'}
@@ -149,7 +149,7 @@ export function LandlordHouse() {
                 <span className="text-[12.5px] text-muted">{dayTime(p.settled_at ?? p.created_at)}</span>
                 <span className="text-[12.5px]">
                   {p.months > 1
-                    ? `${p.months} months · ${monthLabel(p.covers_from)} – ${monthLabel(p.covers_until)}`
+                    ? `${p.months} months · ${monthLabel(p.covers_from)} to ${monthLabel(p.covers_until)}`
                     : monthLabel(p.covers_from)}
                 </span>
                 <span className="text-[12.5px] font-bold">{formatMoney(p.amount_minor, p.currency)}</span>

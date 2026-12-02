@@ -104,7 +104,7 @@ export function Overview() {
               className={`flex items-center gap-3.5 p-4 ${i > 0 ? 'border-t border-hair' : ''}`}
             >
               <div className="min-w-0 flex-1">
-                <div className="text-[13.5px] font-extrabold tracking-code">{e.code ?? '—'}</div>
+                <div className="text-[13.5px] font-extrabold tracking-code">{e.code ?? 'No code'}</div>
                 <div className="mt-0.5 truncate text-[11.5px] text-muted">
                   {e.host_name ? `${e.host_name}${e.host_unit ? `, ${e.host_unit}` : ''} · ` : ''}
                   {e.guard_name}

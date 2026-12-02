@@ -24,11 +24,11 @@ test('an unsupported term is REFUSED, not coerced to 1', () => {
 test('one month reads as monthly dues', () =>
   assert.equal(termDescription(1, '2027-01-01', '2027-01-01'), 'Monthly estate dues'));
 test('a term names its months', () =>
-  assert.equal(termDescription(3, '2027-01-01', '2027-03-01'), 'Estate dues, 3 months (Jan 2027 – Mar 2027)'));
+  assert.equal(termDescription(3, '2027-01-01', '2027-03-01'), 'Estate dues, 3 months (Jan 2027 to Mar 2027)'));
 // "Sep" or "Sept" depending on the ICU build -- Deno and Node disagree.
 test('a year spans the turn of the year', () =>
   assert.match(termDescription(12, '2026-10-01', '2027-09-01'),
-    /^Estate dues, 12 months \(Oct 2026 – Sept? 2027\)$/));
+    /^Estate dues, 12 months \(Oct 2026 to Sept? 2027\)$/));
 
 let failed = 0;
 for (const [name, fn] of cases) {

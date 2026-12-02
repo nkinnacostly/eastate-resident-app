@@ -203,7 +203,7 @@ export function DeliveryNote({ from = 6 }: { from?: number }) {
   return (
     <div style={pad(100)}>
       <div style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em' }}>Delivery instructions</div>
-      <div style={{ fontSize: 16, color: C.muted, fontWeight: 600, marginTop: 8, lineHeight: 1.4 }}>Optional — leave it empty and the code still works.</div>
+      <div style={{ fontSize: 16, color: C.muted, fontWeight: 600, marginTop: 8, lineHeight: 1.4 }}>Optional. Leave it empty and the code still works.</div>
       <div style={{ marginTop: 22, height: 130, borderRadius: 20, background: C.white, padding: 18, fontSize: 20, fontWeight: 600 }}>{note.slice(0, n)}</div>
       <div style={{ fontSize: 14, color: C.muted, fontWeight: 700, marginTop: 8, textAlign: 'right' }}>{200 - n} characters left</div>
       <Btn pressAt={from + 44} style={{ marginTop: 18 }}>Generate code</Btn>
@@ -348,7 +348,7 @@ export function DuesTab({ pickAt = 40 }: { pickAt?: number }) {
       <div style={{ marginTop: 10, background: C.white, borderRadius: 26, padding: 20 }}>
         <div style={eyebrow}>NEXT PAYMENT</div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 4 }}><span style={{ fontSize: 26, fontWeight: 800 }}>R 1 850</span><span style={{ fontSize: 16, fontWeight: 700, color: C.muted }}>December 2026</span></div>
-        <div style={{ fontSize: 13, color: C.muted, fontWeight: 600, marginTop: 4 }}>Due 8 Dec 2026 — that is 7 days after the 1st.</div>
+        <div style={{ fontSize: 13, color: C.muted, fontWeight: 600, marginTop: 4 }}>Due 8 Dec 2026. That is 7 days after the 1st.</div>
       </div>
       <div style={{ fontSize: 20, fontWeight: 800, marginTop: 16 }}>To pay</div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 8 }}>
@@ -483,7 +483,7 @@ export function GuardVerdict({ ok, reason = 'Already used', offline = false, at 
         {ok ? (
           <>
             <div>Host: {offline ? 'Not available offline' : `${RESIDENT} · House ${HOUSE}`}</div>
-            <div>Entries: One — this was it</div>
+            <div>Entries: One, and this was it</div>
           </>
         ) : (
           <div>{reason}</div>

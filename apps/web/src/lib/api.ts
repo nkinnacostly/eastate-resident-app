@@ -757,14 +757,14 @@ const settlementError = (code: string) =>
     invalid_account: 'That account number is not valid at the bank you chose. Check both and try again.',
     test_mode_real_account:
       'This platform is still on Flutterwave TEST keys, which can only look up '
-      + 'Flutterwave’s own sandbox accounts — a real bank account will always be '
+      + 'Flutterwave’s own sandbox accounts. A real bank account will always be '
       + 'rejected here, however correct it is. To try the flow, use Access Bank '
       + 'with account number 0690000032. To add the estate’s real account, the '
       + 'live Flutterwave keys need to be deployed first.',
     not_an_admin_at_this_estate: 'You are not an administrator of this estate.',
     account_name_required: 'We could not verify this account, so please type the account name exactly as the bank has it.',
     banks_unavailable: 'We could not reach the bank list just now. Try again in a moment.',
-    could_not_save_settlement: 'We could not set up the payout account. Nothing was saved — please try again.',
+    could_not_save_settlement: 'We could not set up the payout account. Nothing was saved. Please try again.',
     bank_code_account_number_country_required: 'Choose a country and bank, and enter the account number.',
   })[code] ?? 'Something went wrong setting up the payout account.';
 

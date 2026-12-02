@@ -66,7 +66,7 @@ const payError = (code: string) =>
     not_your_charge: 'That charge is not on a house you own.',
     charge_not_open: 'That charge has already been settled.',
     email_not_confirmed:
-      'Confirm your email address first — that is how we know which houses are yours.',
+      'Confirm your email address first. That is how we know which houses are yours.',
     estate_has_no_settlement_account:
       'This estate has not finished setting up its bank account, so payments cannot be taken yet. The estate office can complete it.',
     checkout_unavailable: 'We could not reach the payment provider. Please try again shortly.',

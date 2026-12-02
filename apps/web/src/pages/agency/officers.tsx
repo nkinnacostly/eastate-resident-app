@@ -125,7 +125,7 @@ export function AgencyOfficers() {
                   </div>
                 </Link>
                 <div className="text-[12.5px] tracking-code text-muted">
-                  {r.registration_number ?? '—'}
+                  {r.registration_number ?? 'Not recorded'}
                 </div>
                 <div>
                   <Chip tone={TONE[state]}>{REGISTRATION_COPY[state]}</Chip>

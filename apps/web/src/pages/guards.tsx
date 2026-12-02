@@ -106,7 +106,7 @@ function Handover({ result, onDone }: { result: OnboardGuardResult; onDone: () =
     <Outcome
       title={`${result.full_name ?? result.email} can now work the gate`}
       blurb={
-        'Hand these to the guard. The password is shown once and cannot be looked up later — it was hashed on the way in.' +
+        'Hand these to the guard. The password is shown once and cannot be looked up later. It was hashed on the way in.' +
         (result.welcome_email_queued
           ? ' We have also emailed them a link to set their own password.'
           : ' We could not queue their welcome email, so the details above are the only handover.')
@@ -190,9 +190,9 @@ export function Guards() {
     <>
       <PageHead
         title="Guards"
-        blurb="Guards who can verify codes at this estate. One guard verifies at a time — that assumption is what makes offline verification safe."
+        blurb="Guards who can verify codes at this estate. One guard verifies at a time. That assumption is what makes offline verification safe."
         right={
-          <HeadActions estate={activeEstate?.estate_name ?? '—'}>
+          <HeadActions estate={activeEstate?.estate_name ?? ''}>
             <Button onClick={() => setOpen((v) => !v)} className="h-[42px] px-5 text-[13.5px]">
               {open ? 'Cancel' : 'Register a guard'}
             </Button>
@@ -280,8 +280,8 @@ export function Guards() {
             <div className="min-w-0 flex-1">
               <div className="text-[14px] font-extrabold">Nobody is on duty</div>
               <div className="mt-0.5 text-[12px] text-muted">
-                A guard holds the gate by starting a shift in the guard app. Codes still verify —
-                the gate is unmanned, not closed.
+                A guard holds the gate by starting a shift in the guard app. Codes still verify.
+                The gate is unmanned, not closed.
               </div>
             </div>
             <Chip>Unmanned</Chip>
@@ -322,7 +322,7 @@ export function Guards() {
       <Card className="mt-4 p-4">
         <p className="text-[12.5px] leading-[19px] text-muted">
           Shifts are recorded, including handovers when one guard takes the gate from another. Gate
-          assignments are not — the schema has no gates table, so a guard belongs to an estate
+          assignments are not. The schema has no gates table, so a guard belongs to an estate
           rather than to a post. Add gates and this page can show who holds which one.
         </p>
       </Card>

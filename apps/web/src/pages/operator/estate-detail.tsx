@@ -86,7 +86,7 @@ export function EstateDetail() {
         name={e.name}
         sub={
           <>
-            {e.address ?? 'No address'} · join code <Code>{e.join_code ?? '—'}</Code> · onboarded{' '}
+            {e.address ?? 'No address'} · join code <Code>{e.join_code ?? 'None'}</Code> · onboarded{' '}
             {dateLabel(e.created_at)}
           </>
         }
@@ -174,8 +174,8 @@ export function EstateDetail() {
                 <span className="truncate text-[13px] font-bold">{p.full_name}</span>
               </span>
               <span className="text-[12.5px] capitalize text-muted">{p.role}</span>
-              <span className="text-[12.5px] text-muted">{p.house_number ?? '—'}</span>
-              <span className="truncate text-[12.5px] text-muted">{p.email ?? '—'}</span>
+              <span className="text-[12.5px] text-muted">{p.house_number ?? ''}</span>
+              <span className="truncate text-[12.5px] text-muted">{p.email ?? ''}</span>
               <span className="text-[12.5px] text-muted">{ago(p.last_sign_in_at)}</span>
               <span className="text-right text-[12px] font-bold text-muted">
                 {p.is_active ? 'View →' : 'Removed'}
@@ -200,9 +200,9 @@ export function EstateDetail() {
           d.houses.map((h) => (
             <div key={h.house_id} className={`${HOUSE_COLS} items-center border-t border-hair px-4 py-3 ${h.is_active ? '' : 'opacity-60'}`}>
               <span className="text-[13px] font-extrabold">{h.house_number}</span>
-              <span className="truncate text-[12.5px]">{h.landlord_name ?? '—'}</span>
+              <span className="truncate text-[12.5px]">{h.landlord_name ?? 'Not recorded'}</span>
               <span className="text-[12.5px] text-muted">
-                {h.dues_payer === 'landlord' ? 'Landlord' : h.dues_payer === 'residents' ? 'Residents' : '—'}
+                {h.dues_payer === 'landlord' ? 'Landlord' : h.dues_payer === 'residents' ? 'Residents' : 'Not billed'}
               </span>
               <span className="text-[12.5px] text-muted">{h.residents}</span>
               <span className={`text-[12.5px] ${h.outstanding_minor > 0 ? 'font-bold text-coral-ink' : 'text-muted'}`}>

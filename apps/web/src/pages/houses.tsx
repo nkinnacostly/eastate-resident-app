@@ -80,7 +80,7 @@ export function Houses() {
       // bill has been chased when it has not.
       setNotice(
         n === 0
-          ? `Nobody to remind for house ${h.house_number} — no landlord email or resident account is on record, or nothing is outstanding.`
+          ? `Nobody to remind for house ${h.house_number}. No landlord email or resident account is on record, or nothing is outstanding.`
           : `Reminded ${n} ${n === 1 ? 'person' : 'people'} about house ${h.house_number}.`,
       );
     } catch (e) {
@@ -157,9 +157,9 @@ export function Houses() {
     <>
       <PageHead
         title="Houses"
-        blurb="Every house at this estate and its landlord. Each house has its own code — a resident types the estate code and their house code to ask to join, so the pair places them in the right home."
+        blurb="Every house at this estate and its landlord. Each house has its own code. A resident types the estate code and their house code to ask to join, so the pair places them in the right home."
         right={
-          <HeadActions estate={activeEstate?.estate_name ?? '—'}>
+          <HeadActions estate={activeEstate?.estate_name ?? ''}>
             <Button
               variant="quiet"
               onClick={() => setImporting((v) => !v)}
@@ -184,7 +184,7 @@ export function Houses() {
         <Card className="mt-5 flex items-center justify-between gap-4 border-lime bg-lime-soft px-5 py-4">
           <div>
             <div className="text-[13.5px] font-extrabold">
-              House {created.number} — code {created.code}
+              House {created.number}, code {created.code}
             </div>
             <div className="mt-1 text-[12px] text-lime-ink">
               Give this to the landlord. Residents need it plus the estate code to join.
@@ -289,10 +289,10 @@ export function Houses() {
             </div>
             <p className="mt-2 max-w-prose text-[12px] leading-[18px] text-muted">
               {form.payer === 'residents'
-                ? 'Each resident of this house is billed this amount separately — it is not a total split between them, so nobody’s bill changes when a housemate moves in or out.'
+                ? 'Each resident of this house is billed this amount separately. It is not a total split between them, so nobody’s bill changes when a housemate moves in or out.'
                 : form.payer === 'landlord'
                   ? 'One charge for the whole house. Reminders go to the landlord’s email.'
-                  : 'Left as it is, this house follows the estate’s own dues setting — and keeps following it if the estate’s rate changes later.'}
+                  : 'Left as it is, this house follows the estate’s own dues setting, and keeps following it if the estate’s rate changes later.'}
             </p>
           </div>
           <div className="mt-4 flex items-center gap-3">

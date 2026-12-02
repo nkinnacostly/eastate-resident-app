@@ -52,7 +52,7 @@ export function Settings() {
       <PageHead
         title="Settings"
         blurb="How this estate is joined, and the rules every code follows."
-        right={<HeadActions estate={activeEstate?.estate_name ?? '—'} />}
+        right={<HeadActions estate={activeEstate?.estate_name ?? ''} />}
       />
 
       <h2 className="mt-7 text-[16.5px] font-extrabold">Joining this estate</h2>
@@ -62,13 +62,13 @@ export function Settings() {
             <div className="text-[13.5px] font-extrabold">Estate code</div>
             <div className="mt-1 max-w-[52ch] text-[12px] leading-[18px] text-muted">
               Residents type this when they sign up, which routes their request to you. Hand it out
-              on a noticeboard or welcome pack — it is a routing token, not a password, and it never
+              on a noticeboard or welcome pack. It is a routing token, not a password, and it never
               admits anyone on its own.
             </div>
           </div>
           <div className="flex flex-none items-center gap-3">
             <div className="rounded-[14px] bg-field px-4 py-2.5 text-[19px] font-extrabold tracking-code">
-              {activeEstate?.join_code ?? '—'}
+              {activeEstate?.join_code ?? 'None'}
             </div>
             <Button variant="quiet" onClick={() => void rotate()} disabled={busy}>
               {busy ? 'Rotating…' : 'Rotate'}

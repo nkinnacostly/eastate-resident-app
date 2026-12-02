@@ -121,7 +121,7 @@ export function AuditLog({ delay = 0 }: { delay?: number }) {
       <Sidebar active="Audit log" />
       <div style={{ flex: 1, padding: '28px 30px' }}>
         <div style={{ fontSize: 30, fontWeight: 800 }}>Audit log</div>
-        <div style={{ fontSize: 16, color: C.muted, marginTop: 4, fontWeight: 600 }}>Append-only — nothing here can be edited or deleted.</div>
+        <div style={{ fontSize: 16, color: C.muted, marginTop: 4, fontWeight: 600 }}>Append-only. Nothing here can be edited or deleted.</div>
         <div style={{ marginTop: 18 }}>
           <EntryRows rows={SAMPLE_ROWS.concat([{ time: '07:30', code: 'D3CV7H', who: 'Host: Cy C. · House 4', ok: true }])} delay={delay + 8} />
         </div>
@@ -192,7 +192,7 @@ export function AgencyCounts({ delay = 0 }: { delay?: number }) {
         ))}
       </div>
       <div style={{ marginTop: 20, padding: '16px 20px', borderRadius: 18, background: C.limeSoft, color: C.limeInk, fontSize: 17, fontWeight: 700 }}>
-        Counts only — no residents, no visitors, no codes.
+        Counts only. No residents, no visitors, no codes.
       </div>
     </div>
   );

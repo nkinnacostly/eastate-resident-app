@@ -58,7 +58,7 @@ function Residents() {
 function Guards() {
   return (
     <Above
-      top={<Copy icon="shield" kicker="Guards" title="My Estate Access Guard, on the gate phone." size={66} body="On Google Play — any Android phone at the gate will do." />}
+      top={<Copy icon="shield" kicker="Guards" title="My Estate Access Guard, on the gate phone." size={66} body="On Google Play. Any Android phone at the gate will do." />}
       bottom={<StoreSearch query="My Estate Access Guard" app="My Estate Access Guard" sub="Check visitor codes at the gate" stores={['Google Play']} dark delay={20} />}
     />
   );
@@ -83,7 +83,7 @@ function EmailCard({ delay }: { delay: number }) {
   return (
     <div style={{ width: 860, background: C.white, color: C.ink, borderRadius: 30, padding: 30, boxShadow: '0 30px 70px rgba(0,0,0,0.4)', ...rise(p, 40) }}>
       <div style={{ fontSize: 18, fontWeight: 800, letterSpacing: '0.1em', color: C.muted }}>EMAIL · ESTATE DUES ARE DUE</div>
-      <div style={{ fontSize: 30, fontWeight: 800, marginTop: 10 }}>₦25,000 due — estate dues for House 3 at Palm Court</div>
+      <div style={{ fontSize: 30, fontWeight: 800, marginTop: 10 }}>₦25,000 due: estate dues for House 3 at Palm Court</div>
       <div style={{ fontSize: 22, color: C.muted, fontWeight: 600, marginTop: 10 }}>You can settle it with the button below. No account or sign-in is needed.</div>
       <div style={{ display: 'inline-block', marginTop: 20, padding: '16px 30px', borderRadius: 999, background: C.lime, fontSize: 24, fontWeight: 800 }}>Pay ₦25,000</div>
     </div>
@@ -94,7 +94,7 @@ function Landlords() {
   const frame = useCurrentFrame();
   return (
     <Above
-      top={<Copy icon="house" kicker="Landlords" title="In their inbox — or on the same website." size={64} body="A payment link that needs no account, or a landlord dashboard for every property." />}
+      top={<Copy icon="house" kicker="Landlords" title="In their inbox, or on the same website." size={64} body="A payment link that needs no account, or a landlord dashboard for every property." />}
       bottom={
         frame < 150 ? (
           <EmailCard delay={20} />
@@ -122,7 +122,7 @@ function Visitors() {
 function AtTheGate() {
   return (
     <Beside
-      left={<Copy icon="wifiOff" kicker="Where it works" title="At the gate — even with weak signal." body="The guard's phone checks codes on its own for up to six hours without contact." />}
+      left={<Copy icon="wifiOff" kicker="Where it works" title="At the gate, even with weak signal." body="The guard's phone checks codes on its own for up to six hours without contact." />}
       right={<Phone scale={0.84} delay={6}><GuardCheck offline from={40} to={120} /></Phone>}
     />
   );

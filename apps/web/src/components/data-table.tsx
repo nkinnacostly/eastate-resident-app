@@ -184,7 +184,7 @@ export function DataTable<TData extends object>({
           className="mt-3.5 flex flex-wrap items-center justify-between gap-3 text-[12px] font-semibold text-muted"
         >
           <span>
-            Showing {first}–{last} of {rowCount}
+            Showing {first} to {last} of {rowCount}
             {rowCount < data.length ? ` (filtered from ${data.length})` : ''}
           </span>
 

@@ -69,7 +69,7 @@ export default function VerifyEmail() {
     Alert.alert(
       error ? 'Could not send a new code' : 'New code sent',
       error ??
-        'Use the newest code in your inbox — asking for a new one turns off the previous code.',
+        'Use the newest code in your inbox. Asking for a new one turns off the previous code.',
     );
   };
 

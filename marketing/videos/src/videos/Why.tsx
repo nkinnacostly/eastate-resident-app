@@ -42,7 +42,7 @@ function Invitation() {
   return (
     <Scene>
       <Frame style={{ justifyContent: 'center' }}>
-        <Copy icon="shield" kicker="Safer" title="Visitors come in on a resident's invitation." size={70} body="Not a name given at the gate. One code, one person, once — and it dies after six hours." />
+        <Copy icon="shield" kicker="Safer" title="Visitors come in on a resident's invitation." size={70} body="Not a name given at the gate. One code, one person, once. It dies after six hours." />
         <div style={{ position: 'relative', marginTop: 50, alignSelf: 'flex-start' }}>
           <div style={{ display: 'flex', gap: 12, ...rise(codeIn, 30) }}>
             {'K7Q2MX'.split('').map((ch, i) => (
@@ -65,7 +65,7 @@ function Invitation() {
 function Accountable() {
   return (
     <Above
-      top={<Copy icon="list" kicker="Accountable" title="Who came in, when — and who let them in." size={66} />}
+      top={<Copy icon="list" kicker="Accountable" title="Who came in, when, and who let them in." size={66} />}
       bottom={
         <Browser width={936} height={600} delay={14}>
           <AuditLog delay={16} />

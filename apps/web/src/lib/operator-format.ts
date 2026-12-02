@@ -2,14 +2,14 @@
 
 /** 214814 → "214,814". Locale-grouped so large counts stay readable. */
 export function count(n: number | null | undefined): string {
-  return typeof n === 'number' && Number.isFinite(n) ? n.toLocaleString() : '—';
+  return typeof n === 'number' && Number.isFinite(n) ? n.toLocaleString() : '';
 }
 
 /** "3 days ago", "12 min ago", "Never". Coarse on purpose — nobody acts on seconds. */
 export function ago(iso: string | null): string {
   if (!iso) return 'Never';
   const ms = Date.now() - new Date(iso).getTime();
-  if (Number.isNaN(ms)) return '—';
+  if (Number.isNaN(ms)) return '';
   if (ms < 0) return 'Just now';
   const mins = Math.floor(ms / 60_000);
   if (mins < 1) return 'Just now';
@@ -24,7 +24,7 @@ export function ago(iso: string | null): string {
 
 /** Seconds as a duration a person would say out loud. */
 export function duration(seconds: number | null): string {
-  if (seconds === null || !Number.isFinite(seconds)) return '—';
+  if (seconds === null || !Number.isFinite(seconds)) return 'None';
   const s = Math.round(seconds);
   if (s < 60) return `${s}s`;
   const m = Math.floor(s / 60);

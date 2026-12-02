@@ -1,16 +1,16 @@
 /** Wall-clock time, e.g. "18:58". Empty on unparseable input rather than NaN. */
 export function clock(iso: string | null): string {
-  if (!iso) return '—';
+  if (!iso) return '';
   const d = new Date(iso);
   return Number.isNaN(d.getTime())
-    ? '—'
+    ? ''
     : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
 }
 
 export function dayTime(iso: string | null): string {
-  if (!iso) return '—';
+  if (!iso) return '';
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '—';
+  if (Number.isNaN(d.getTime())) return '';
   const today = d.toDateString() === new Date().toDateString();
   return today
     ? clock(iso)
@@ -68,9 +68,9 @@ export function monthLabel(isoDate: string): string {
 
 /** "8 Oct 2026" -- a day, for dates and timestamps alike. */
 export function dateLabel(iso: string | null): string {
-  if (!iso) return '—';
+  if (!iso) return '';
   const d = new Date(iso.length === 10 ? `${iso}T00:00:00` : iso);
   return Number.isNaN(d.getTime())
-    ? '—'
+    ? ''
     : d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 }

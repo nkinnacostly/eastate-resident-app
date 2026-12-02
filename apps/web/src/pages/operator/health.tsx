@@ -56,15 +56,15 @@ export function Health() {
       ) : null}
 
       <div className="mt-6 grid grid-cols-4 gap-3">
-        <Stat label="VERIFICATIONS · 30D" value={loading ? '—' : count(stats?.verifications_30d)} />
-        <Stat label="DECIDED OFFLINE" value={loading ? '—' : offlineShare} />
+        <Stat label="VERIFICATIONS · 30D" value={loading ? '…' : count(stats?.verifications_30d)} />
+        <Stat label="DECIDED OFFLINE" value={loading ? '…' : offlineShare} />
         <Stat
           label="LONGEST SYNC LAG"
-          value={loading ? '—' : offlineTotal === 0 ? 'None yet' : duration(worstLag)}
+          value={loading ? '…' : offlineTotal === 0 ? 'None yet' : duration(worstLag)}
         />
         <Stat
           label="FLAGGED · 30D"
-          value={loading ? '—' : count(stats?.flagged_30d)}
+          value={loading ? '…' : count(stats?.flagged_30d)}
           tone={stats?.flagged_30d ? 'bad' : undefined}
         />
       </div>
@@ -74,7 +74,7 @@ export function Health() {
           WHY THERE IS NO &ldquo;UNSYNCED&rdquo; COUNT
         </div>
         <div className="mt-2.5 text-[12px] leading-[1.55] text-muted-2">
-          The server cannot see what is still sitting on a guard&apos;s phone — that is the whole
+          The server cannot see what is still sitting on a guard&apos;s phone. That is the whole
           point of the offline design. What it can see is how long each event that <em>did</em>{' '}
           arrive spent in the queue, which is the same signal measured from the side that has the
           data. A rising sync lag is a gate losing its connection.

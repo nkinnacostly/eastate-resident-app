@@ -176,7 +176,7 @@ export default function Join() {
           </Text>
           <Text className="mt-3 max-w-measure font-jk text-body text-muted">
             {rejected
-              ? `${rejected.body} Your account is saved — enter the codes again below.`
+              ? `${rejected.body} Your account is saved. Enter the codes again below.`
               : 'Two codes: one from your estate, one from your landlord. Together they place you in the right house.'}
           </Text>
 

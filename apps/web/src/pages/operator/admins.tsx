@@ -42,7 +42,7 @@ export function Admins() {
     <>
       <PageHead
         title="Admins"
-        blurb="Who can administer which estate, and who can reach the platform itself. An estate admin is created when you onboard the estate — this is where you check the account was actually used."
+        blurb="Who can administer which estate, and who can reach the platform itself. An estate admin is created when you onboard the estate. This is where you check the account was actually used."
       />
 
       {error ? (
@@ -74,7 +74,7 @@ export function Admins() {
                   <Link to={`/people/${a.user_id}`} className="flex min-w-0 items-center gap-[11px] hover:underline">
                     <Avatar name={a.full_name ?? a.email} className="h-[30px] w-[30px] rounded-[10px]" />
                     <div className="min-w-0">
-                      <div className="truncate text-[13.5px] font-bold">{a.full_name ?? '—'}</div>
+                      <div className="truncate text-[13.5px] font-bold">{a.full_name ?? 'No name'}</div>
                       <div className="mt-0.5 truncate text-[11px] text-muted">{a.email}</div>
                     </div>
                   </Link>
@@ -157,8 +157,8 @@ export function Admins() {
           <Card className="mt-3.5 bg-ink p-5 text-canvas">
             <div className="text-[13px] font-extrabold">This is enforced, not promised</div>
             <div className="mt-1.5 text-[12px] leading-[1.55] text-muted-2">
-              The operator screens read through functions that return counts and names of estates —
-              there is no path from here to a resident&apos;s address or a live code, because no
+              The operator screens read through functions that return counts and names of estates.
+              There is no path from here to a resident&apos;s address or a live code, because no
               function exposes one. The boundary is in the database, not in this interface.
             </div>
           </Card>

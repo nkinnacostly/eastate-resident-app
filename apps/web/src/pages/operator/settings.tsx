@@ -32,7 +32,7 @@ const RULES: { name: string; value: string; why: string }[] = [
   {
     name: 'Code alphabet',
     value: '32 glyphs',
-    why: 'A–Z and 2–9 with O, 0, I, 1 and L removed, so a code survives being read aloud at a gate. 256 is an exact multiple of 32, which is what keeps the random draw unbiased.',
+    why: 'A to Z and 2 to 9 with O, 0, I, 1 and L removed, so a code survives being read aloud at a gate. 256 is an exact multiple of 32, which is what keeps the random draw unbiased.',
   },
   {
     name: 'Single use',
@@ -69,7 +69,7 @@ export function Settings() {
     <>
       <PageHead
         title="Settings"
-        blurb="What the platform guarantees, and where each guarantee is enforced. These are not toggles — every one of them lives in a database function or constraint, so changing one is a migration, not a click."
+        blurb="What the platform guarantees, and where each guarantee is enforced. These are not toggles. Every one of them lives in a database function or constraint, so changing one is a migration, not a click."
       />
 
       <div className="mt-6 grid grid-cols-[1.2fr_1fr] gap-[26px]">
@@ -130,7 +130,7 @@ export function Settings() {
               Billing, plans and invoices appear in the design but nothing in this platform models a
               subscription or a payment, so there is no Billing screen rather than one showing
               invented figures. The same goes for gates, incident tracking and guard app version
-              rollout — each needs a schema that does not exist yet.
+              rollout. Each needs a schema that does not exist yet.
             </div>
           </Card>
         </section>

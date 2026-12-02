@@ -15,7 +15,7 @@ export function NoAccess() {
         <h1 className="text-[24px] font-extrabold tracking-tight">No estate to manage</h1>
         <p className="mt-2 text-[13.5px] leading-[21px] text-muted">
           You are signed in as <strong className="text-ink">{session?.user.email}</strong>, but this
-          account is not an admin at any estate. Residents and guards use the mobile apps — this
+          account is not an admin at any estate. Residents and guards use the mobile apps. This
           dashboard is for estate admins.
         </p>
         <button

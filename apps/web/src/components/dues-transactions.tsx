@@ -25,11 +25,11 @@ const monthLabel = (iso: string) =>
 /** "Sep 2026", or "12 months · Sep 2026 – Aug 2027" for a payment made ahead. */
 const covers = (t: DuesTransaction) =>
   t.months > 1
-    ? `${t.months} months · ${monthLabel(t.covers_from)} – ${monthLabel(t.covers_until)}`
+    ? `${t.months} months · ${monthLabel(t.covers_from)} to ${monthLabel(t.covers_until)}`
     : monthLabel(t.charge_period);
 
 const money = (minor: number | null, currency: string) =>
-  minor === null ? '—' : formatMoney(minor, currency);
+  minor === null ? 'Not recorded' : formatMoney(minor, currency);
 
 const PAID_VIA: Record<string, string> = {
   resident: 'Resident, in the app',
@@ -48,7 +48,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
       <div className="text-[10px] font-extrabold tracking-label text-muted">{label}</div>
-      <div className="mt-1 break-words text-[12.5px] font-semibold">{children ?? '—'}</div>
+      <div className="mt-1 break-words text-[12.5px] font-semibold">{children ?? 'Not recorded'}</div>
     </div>
   );
 }
@@ -90,7 +90,7 @@ function Detail({ t }: { t: DuesTransaction }) {
           ? `${money(t.platform_fee_minor, t.currency)} (${(Number(pct) * 100).toFixed(2).replace(/\.?0+$/, '')}%)`
           : pct === null
             ? 'Not recorded (paid before rates were stored per payment)'
-            : 'None — no money moved'}
+            : 'None (no money moved)'}
       </Field>
       <Field label="STARTED">{new Date(t.created_at).toLocaleString()}</Field>
       <Field label="SETTLED">{t.settled_at ? new Date(t.settled_at).toLocaleString() : null}</Field>
@@ -204,11 +204,11 @@ export function DuesTransactions({
                 <span className="min-w-0 truncate text-[13px]">
                   {showEstate ? <span className="font-bold">{t.estate_name} · </span> : null}
                   <span className={showEstate ? 'text-muted' : 'font-bold'}>
-                    {t.house_number ? `House ${t.house_number}` : '—'}
+                    {t.house_number ? `House ${t.house_number}` : 'No house'}
                   </span>
                 </span>
                 <span className="min-w-0 truncate text-[13px]">
-                  {t.payer_name ?? t.payer_email ?? '—'}
+                  {t.payer_name ?? t.payer_email ?? 'Payer not recorded'}
                   <span className="text-muted"> · {covers(t)}</span>
                 </span>
                 <span className="text-[12.5px] font-bold">{formatMoney(t.amount_minor, t.currency)}</span>

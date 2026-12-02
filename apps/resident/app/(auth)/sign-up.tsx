@@ -203,7 +203,7 @@ export default function SignUp() {
             WHERE YOU LIVE
           </Text>
           <Text className="mt-2 max-w-measure font-jk text-sub text-muted">
-            Two codes: one from your estate, one from your landlord. Neither works alone — a house
+            Two codes: one from your estate, one from your landlord. Neither works alone, because a house
             code is only unique inside its own estate.
           </Text>
 

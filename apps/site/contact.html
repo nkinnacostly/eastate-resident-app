@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Book a Demo — Estate Visitor Management | myestateaccess</title>
+<title>Book a Demo | Estate Visitor Management | myestateaccess</title>
 <meta name="description" content="Talk to myestateaccess about visitor management for your estate. Book a twenty-minute demo at your gate, or ask about pricing, rollout and support.">
 <link rel="canonical" href="https://myestateaccess.com/contact">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -15,18 +15,18 @@
 <meta property="og:locale:alternate" content="en_ZA">
   <meta property="og:site_name" content="myestateaccess">
 <meta property="og:url" content="https://myestateaccess.com/contact">
-<meta property="og:title" content="Book a Demo — Estate Visitor Management | myestateaccess">
+<meta property="og:title" content="Book a Demo | Estate Visitor Management | myestateaccess">
 <meta property="og:description" content="Book a twenty-minute demo at your gate, ask about pricing and rollout, or get support for an estate already running on the platform.">
 <meta property="og:image" content="https://myestateaccess.com/og.png">
-<meta property="og:image:alt" content="myestateaccess — visitor management for gated estates, with one-time codes that expire in six hours.">
+<meta property="og:image:alt" content="myestateaccess: visitor management for gated estates, with one-time codes that expire in six hours.">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Book a Demo — Estate Visitor Management | myestateaccess">
+<meta name="twitter:title" content="Book a Demo | Estate Visitor Management | myestateaccess">
 <meta name="twitter:description" content="Book a demo, ask about pricing, or get support.">
 <meta name="twitter:image" content="https://myestateaccess.com/og.png">
-  <meta name="twitter:image:alt" content="myestateaccess — visitor management for gated estates, with one-time codes that expire in six hours.">
+  <meta name="twitter:image:alt" content="myestateaccess: visitor management for gated estates, with one-time codes that expire in six hours.">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -297,17 +297,17 @@
 
     var body = [
       'Name: ' + f.get('name'),
-      'Estate: ' + (f.get('estate') || '—'),
+      'Estate: ' + (f.get('estate') || 'Not given'),
       'Email: ' + f.get('email'),
-      'Phone: ' + (f.get('phone') || '—'),
-      'Homes: ' + (f.get('homes') || '—'),
+      'Phone: ' + (f.get('phone') || 'Not given'),
+      'Homes: ' + (f.get('homes') || 'Not given'),
       '',
       f.get('message')
     ].join('\n');
 
     status.innerHTML = '<p class="hint" style="font-weight:700;margin-top:-4px">Opening your email app…</p>';
     var href = 'mailto:hello@myestateaccess.com'
-      + '?subject=' + encodeURIComponent('myestateaccess enquiry — ' + (f.get('estate') || f.get('name')))
+      + '?subject=' + encodeURIComponent('myestateaccess enquiry: ' + (f.get('estate') || f.get('name')))
       + '&body=' + encodeURIComponent(body);
     // assign() rather than `location.href =`, because href is non-configurable
     // and so cannot be observed in a test; this is the same navigation.
