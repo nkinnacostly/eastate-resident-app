@@ -204,7 +204,7 @@ export default function You() {
               </View>
               <Text className="mt-3 font-jk text-micro leading-[17px] text-muted">
                 Your phone passcode still works if {methodLabel(cap)} does not, and you can
-                always sign out from the lock screen. This protects the app on this device — it
+                always sign out from the lock screen. This protects the app on this device. It
                 is not a second password on your account.
               </Text>
             </Card>

@@ -134,7 +134,7 @@ export function DeliveryPrompt({
                 Delivery instructions
               </Text>
               <Text className="mt-2 font-jk text-sub text-muted">
-                Sent to the rider along with the code. Optional — leave it empty and the code
+                Sent to the rider along with the code. Optional. Leave it empty and the code
                 still works.
               </Text>
 
@@ -156,7 +156,7 @@ export function DeliveryPrompt({
                     // than something a resident meets by typing.
                     maxLength={MAX_DELIVERY_NOTE_LENGTH}
                     textAlignVertical="top"
-                    placeholder="Leave it at the gate with the guard, house 14 — the blue gate on the left."
+                    placeholder="Leave it at the gate with the guard, house 14, the blue gate on the left."
                     placeholderTextColor="#8b9096"
                     className={`mt-5 h-[120px] rounded-field bg-field p-4 font-jk text-body text-ink ${
                       errors.note ? 'border border-coral' : ''

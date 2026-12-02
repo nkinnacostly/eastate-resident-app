@@ -60,7 +60,7 @@ export function Payments() {
     <>
       <PageHead
         title="Dues payments"
-        blurb="Every dues payment taken on the platform — by estate, by house and by resident — including failed attempts and the platform's commission on each."
+        blurb="Every dues payment taken on the platform by estate, house and resident, including failed attempts and the platform's commission on each."
       />
 
       {error ? (
@@ -85,12 +85,12 @@ export function Payments() {
       </div>
 
       <div className="mt-4 grid grid-cols-4 gap-3">
-        <Stat label="COLLECTED" value={loading ? '—' : byCurrency(scoped, (r) => r.collected_minor)} />
-        <Stat label="PLATFORM COMMISSION" value={loading ? '—' : byCurrency(scoped, (r) => r.platform_fee_minor)} />
-        <Stat label="SUCCESSFUL PAYMENTS" value={loading ? '—' : count(scoped.reduce((n, r) => n + r.payments, 0))} />
+        <Stat label="COLLECTED" value={loading ? '…' : byCurrency(scoped, (r) => r.collected_minor)} />
+        <Stat label="PLATFORM COMMISSION" value={loading ? '…' : byCurrency(scoped, (r) => r.platform_fee_minor)} />
+        <Stat label="SUCCESSFUL PAYMENTS" value={loading ? '…' : count(scoped.reduce((n, r) => n + r.payments, 0))} />
         <Stat
           label="FAILED ATTEMPTS"
-          value={loading ? '—' : count(scoped.reduce((n, r) => n + r.failed, 0))}
+          value={loading ? '…' : count(scoped.reduce((n, r) => n + r.failed, 0))}
           tone={scoped.some((r) => r.failed > 0) ? 'bad' : undefined}
         />
       </div>

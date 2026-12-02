@@ -26,7 +26,7 @@ function ThreePieces() {
       <Frame style={{ justifyContent: 'center', gap: 22 }}>
         <Title text="Three pieces. One system." size={84} highlight={['One']} style={{ marginBottom: 22 }} />
         <Piece icon="phone" who="For residents" name="My Estate Access" does="Create visitor codes. Pay dues." delay={18} />
-        <Piece icon="shield" who="For the gate" name="My Estate Access Guard" does="Check codes — even with no signal." delay={30} />
+        <Piece icon="shield" who="For the gate" name="My Estate Access Guard" does="Check codes, even with no signal." delay={30} />
         <Piece icon="globe" who="For the estate office" name="app.myestateaccess.com" does="Houses, residents, guards, dues, records." delay={42} />
       </Frame>
     </Scene>
@@ -61,7 +61,7 @@ function TheCode() {
           <Pill delay={86}>Dies after 6 hours</Pill>
           <Pill delay={94} tone="dark">3 live per resident</Pill>
         </div>
-        <div style={{ marginTop: 34, fontSize: 28, color: 'rgba(255,255,255,0.7)', fontWeight: 600, ...rise(noteIn, 20) }}>No O or 0, no I or 1 — nothing to misread at the gate.</div>
+        <div style={{ marginTop: 34, fontSize: 28, color: 'rgba(255,255,255,0.7)', fontWeight: 600, ...rise(noteIn, 20) }}>No O or 0, no I or 1. Nothing to misread at the gate.</div>
       </Frame>
     </Scene>
   );
@@ -81,7 +81,7 @@ function Step({ n, text, active, done }: { n: number; text: string; active: bool
 function AVisit() {
   const frame = useCurrentFrame();
   const stage = frame < 70 ? 0 : frame < 130 ? 1 : frame < 250 ? 2 : 3;
-  const steps = ['Resident creates a code', 'Sends it by WhatsApp, SMS or email', 'Visitor gives it at the gate', 'Guard checks it — and the resident is told'];
+  const steps = ['Resident creates a code', 'Sends it by WhatsApp, SMS or email', 'Visitor gives it at the gate', 'Guard checks it, and the resident is told'];
   return (
     <Beside
       leftWidth={500}
@@ -123,7 +123,7 @@ function Refusals() {
       stack={0.86}
       left={
         <div>
-          <Copy icon="x" kicker="When it's wrong" title="Never just “no”." body="The guard is told why — in words they can read out to the visitor." />
+          <Copy icon="x" kicker="When it's wrong" title="Never just “no”." body="The guard is told why, in words they can read out to the visitor." />
           <div style={{ display: 'flex', flexDirection: vertical ? 'row' : 'column', flexWrap: 'wrap', gap: 12, marginTop: 30, alignItems: 'flex-start' }}>
             {reasons.map((r, i) => (
               <div key={r} style={{ padding: '12px 22px', borderRadius: 999, fontSize: 26, fontWeight: 800, background: i === idx ? C.coralSoft : C.ink2, color: i === idx ? C.coralInk : C.muted2 }}>
@@ -141,7 +141,7 @@ function Refusals() {
 function Offline() {
   return (
     <Beside
-      left={<Copy icon="wifiOff" kicker="No signal?" title="The gate keeps working." body="The guard's phone checks codes on its own for up to six hours — and catches up the moment signal returns." />}
+      left={<Copy icon="wifiOff" kicker="No signal?" title="The gate keeps working." body="The guard's phone checks codes on its own for up to six hours, and catches up the moment signal returns." />}
       right={<Phone scale={0.84} delay={6}><GuardCheck offline from={40} to={120} /></Phone>}
     />
   );
@@ -150,7 +150,7 @@ function Offline() {
 function Record() {
   return (
     <Above
-      top={<Copy icon="list" kicker="The record" title="Every check is kept — refusals too." size={66} body="Written as it happens. Nothing in it can be edited or deleted." />}
+      top={<Copy icon="list" kicker="The record" title="Every check is kept, including refusals." size={66} body="Written as it happens. Nothing in it can be edited or deleted." />}
       bottom={
         <Browser width={936} height={560} delay={16}>
           <AuditLog delay={18} />
@@ -163,7 +163,7 @@ function Record() {
 function Dues() {
   return (
     <Beside
-      left={<Copy icon="money" kicker="Built in" title="Estate dues, collected for you." body="Bills raised on the 1st. Email reminders. Pay monthly — or up to a year ahead." />}
+      left={<Copy icon="money" kicker="Built in" title="Estate dues, collected for you." body="Bills raised on the 1st. Email reminders. Pay monthly, or up to a year ahead." />}
       right={<Phone scale={0.84} delay={6}><DuesScreen pickAt={110} /></Phone>}
     />
   );

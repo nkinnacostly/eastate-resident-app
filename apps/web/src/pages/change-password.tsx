@@ -52,7 +52,7 @@ export function ChangePassword() {
         <h1 className="mt-7 text-[24px] font-extrabold tracking-tight">Choose your own password</h1>
         <p className="mt-2 text-[13px] leading-[19px] text-muted">
           Your account was opened with a password someone read out to you. Replace it before you
-          start — anyone who saw it can currently sign in as you.
+          start. Anyone who saw it can currently sign in as you.
         </p>
 
         <div className="mt-6 space-y-3">

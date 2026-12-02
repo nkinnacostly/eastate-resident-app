@@ -110,7 +110,7 @@ function Reveal() {
           <Kicker delay={20}>Introducing</Kicker>
         </div>
         <Title text="My Estate Access" size={112} delay={24} align="center" highlight={['Access']} style={{ marginTop: 18 }} />
-        <Body delay={48} style={{ marginTop: 26, maxWidth: 820 }}>Visitor codes and estate dues — one system for your estate.</Body>
+        <Body delay={48} style={{ marginTop: 26, maxWidth: 820 }}>Visitor codes and estate dues in one system for your estate.</Body>
       </Frame>
     </Scene>
   );
@@ -178,7 +178,7 @@ function Told() {
 function Office() {
   return (
     <Above
-      top={<Copy icon="building" kicker="The estate office" title="Every entry, on one record." size={64} body="Approve residents, see who came in and who let them in, and run dues — in any web browser." />}
+      top={<Copy icon="building" kicker="The estate office" title="Every entry, on one record." size={64} body="Approve residents, see who came in and who let them in, and run dues from any web browser." />}
       bottom={
         <Browser width={936} height={540} delay={14}>
           <Dashboard delay={18} />
@@ -217,7 +217,7 @@ function Benefits() {
         <Title text="What changes at your gate." size={80} highlight={['changes']} style={{ marginBottom: 22 }} />
         <Benefit icon="shield" word="Safer" line="Only invited visitors get in." delay={18} />
         <Benefit icon="clock" word="Faster" line="Seconds at the barrier, not phone calls." delay={28} />
-        <Benefit icon="list" word="Accountable" line="Every check is kept — refusals too." delay={38} />
+        <Benefit icon="list" word="Accountable" line="Every check is kept, including refusals." delay={38} />
         <Benefit icon="wifiOff" word="Reliable" line="A network outage never closes the gate." delay={48} />
       </Frame>
     </Scene>

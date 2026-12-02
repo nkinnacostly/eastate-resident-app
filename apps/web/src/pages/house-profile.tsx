@@ -41,8 +41,8 @@ const residentColumns = col.columns([
       </Link>
     ),
   }),
-  col.accessor('phone', { header: 'Phone', cell: (info) => info.getValue() ?? '—' }),
-  col.accessor('email', { header: 'Email', cell: (info) => info.getValue() ?? '—' }),
+  col.accessor('phone', { header: 'Phone', cell: (info) => info.getValue() ?? '' }),
+  col.accessor('email', { header: 'Email', cell: (info) => info.getValue() ?? '' }),
   col.accessor('is_active', {
     header: 'Status',
     enableGlobalFilter: false,
@@ -71,8 +71,8 @@ const residentColumns = col.columns([
 ]);
 
 const PAYER: Record<string, string> = {
-  landlord: 'The landlord — one bill for the house',
-  residents: 'Each resident — a bill per person',
+  landlord: 'The landlord: one bill for the house',
+  residents: 'Each resident: a bill per person',
 };
 
 /**
@@ -127,7 +127,7 @@ export function HouseProfile() {
     <>
       <div className="flex items-center justify-between">
         {back}
-        <HeadActions estate={activeEstate?.estate_name ?? '—'} />
+        <HeadActions estate={activeEstate?.estate_name ?? ''} />
       </div>
 
       <DetailHead
@@ -155,7 +155,7 @@ export function HouseProfile() {
         </FieldCard>
         <FieldCard title="DUES TERMS">
           <Field label="WHO PAYS">
-            {h.dues_payer ? PAYER[h.dues_payer] : 'Not billed — the estate does not collect dues'}
+            {h.dues_payer ? PAYER[h.dues_payer] : 'Not billed (the estate does not collect dues)'}
             {h.dues_payer && !h.dues_payer_override ? ' (estate default)' : ''}
           </Field>
           <Field label="AMOUNT A MONTH">

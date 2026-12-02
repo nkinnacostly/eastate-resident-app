@@ -34,7 +34,7 @@ function Handover({ result, onDone }: { result: OnboardResult; onDone: () => voi
           <div className="mt-1 text-[12px] leading-[1.5] text-lime-ink">
             {result.reused_existing_account
               ? 'That email already had an account, so it keeps its existing password. They will find the new estate waiting when they sign in.'
-              : 'Hand these to the estate admin. The password is shown once and is not recoverable — it was hashed on the way in.'}
+              : 'Hand these to the estate admin. The password is shown once and is not recoverable. It was hashed on the way in.'}
           </div>
         </div>
         <Button variant="quiet" onClick={onDone}>
@@ -50,19 +50,19 @@ function Handover({ result, onDone }: { result: OnboardResult; onDone: () => voi
         <div className="rounded-[14px] bg-card px-4 py-3">
           <div className={label}>TEMPORARY PASSWORD</div>
           <div className="mt-1 text-[13px] font-extrabold tracking-code">
-            {result.password ?? 'Unchanged — existing account'}
+            {result.password ?? 'Unchanged (existing account)'}
           </div>
         </div>
         <div className="rounded-[14px] bg-card px-4 py-3">
           <div className={label}>ESTATE CODE</div>
-          <div className="mt-1 text-[13px] font-extrabold tracking-code">{result.join_code ?? '—'}</div>
+          <div className="mt-1 text-[13px] font-extrabold tracking-code">{result.join_code ?? 'None'}</div>
         </div>
       </div>
 
       <div className="mt-3 text-[11.5px] leading-[1.5] text-lime-ink">
         {result.password
-          ? 'They will be asked to choose their own password the first time they sign in. Their next job is to add houses — each house gets its own code, and a resident joins with the estate code plus their house code.'
-          : 'Their next job is to add houses to this estate — each house gets its own code, and a resident joins with the estate code plus their house code.'}
+          ? 'They will be asked to choose their own password the first time they sign in. Their next job is to add houses. Each house gets its own code, and a resident joins with the estate code plus their house code.'
+          : 'Their next job is to add houses to this estate. Each house gets its own code, and a resident joins with the estate code plus their house code.'}
       </div>
     </Card>
   );
@@ -152,7 +152,7 @@ export function Estates() {
     <>
       <PageHead
         title="Estates"
-        blurb="Every estate the platform serves. Onboarding one creates the estate and its first admin account in a single step — you hand over the password, they add the houses."
+        blurb="Every estate the platform serves. Onboarding one creates the estate and its first admin account in a single step. You hand over the password, they add the houses."
         right={
           <Button onClick={() => setOpen((v) => !v)} className="h-[42px] px-[22px] text-[13.5px]">
             {open ? 'Cancel' : 'Onboard an estate'}
@@ -246,7 +246,7 @@ export function Estates() {
         ) : shown.length === 0 ? (
           <Empty>
             {rows.length === 0
-              ? 'No estates yet. Onboard one — it creates the estate and its admin together.'
+              ? 'No estates yet. Onboard one to create the estate and its admin together.'
               : 'No estate matches that search.'}
           </Empty>
         ) : (

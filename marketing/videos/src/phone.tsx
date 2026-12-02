@@ -219,7 +219,7 @@ export function GuardCheck({ code = 'K7Q2MX', from = 0, to = 40, offline = false
           </div>
         ))}
       </div>
-      <div style={{ marginTop: 24, fontSize: 14, color: C.muted2, fontWeight: 600, textAlign: 'center' }}>No O, no 0, no I, no 1 — nothing to misread.</div>
+      <div style={{ marginTop: 24, fontSize: 14, color: C.muted2, fontWeight: 600, textAlign: 'center' }}>No O, no 0, no I, no 1. Nothing to misread.</div>
     </div>
   );
 }
@@ -237,7 +237,7 @@ export function Verdict({ ok, reason = 'Already used', host = 'Ada O. · House 1
         {ok ? (
           <>
             <div>Host: {offline ? 'Not available offline' : host}</div>
-            <div>Entries: One — this was it</div>
+            <div>Entries: One, and this was it</div>
             <div style={{ fontWeight: 600, opacity: 0.75 }}>{offline ? 'It uploads when signal returns.' : 'The resident has been notified.'}</div>
           </>
         ) : (

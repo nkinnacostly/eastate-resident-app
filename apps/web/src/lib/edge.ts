@@ -35,7 +35,7 @@ export async function callEdgeFunction<T>(
       try {
         const parsed = await res.json();
         if (parsed?.error) {
-          throw new Error(describe(parsed.error) + (parsed.detail ? ` — ${parsed.detail}` : ''));
+          throw new Error(describe(parsed.error) + (parsed.detail ? ` (${parsed.detail})` : ''));
         }
       } catch (e) {
         // A body that is not JSON, or was already consumed. Fall through to the

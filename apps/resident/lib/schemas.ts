@@ -104,7 +104,7 @@ export type SignInValues = z.infer<typeof signInSchema>;
 const fullNameField = z
   .string()
   .trim()
-  .min(2, 'Enter your full name — your estate admin approves you by it.')
+  .min(2, 'Enter your full name. Your estate admin approves you by it.')
   .max(80, 'That name is too long.');
 
 /**

@@ -361,15 +361,15 @@ export function CodesPage({ pressAt = 40 }: { pressAt?: number }) {
 
 export function AuditPage() {
   const rows: [string, string, string, string, string][] = [
-    ['18:51', 'Admitted', '—', GUARD, `${RESIDENT} · ${HOUSE}`],
-    ['18:22', 'Refused', 'No such code', GUARD, '—'],
-    ['18:05', 'Flagged', 'Admitted without a match', GUARD, '—'],
-    ['17:40', 'Refused', 'Expired', GUARD, '—'],
-    ['17:12', 'Admitted', '—', GUARD, 'Pieter Botha · 1044'],
+    ['18:51', 'Admitted', '', GUARD, `${RESIDENT} · ${HOUSE}`],
+    ['18:22', 'Refused', 'No such code', GUARD, ''],
+    ['18:05', 'Flagged', 'Admitted without a match', GUARD, ''],
+    ['17:40', 'Refused', 'Expired', GUARD, ''],
+    ['17:12', 'Admitted', '', GUARD, 'Pieter Botha · 1044'],
   ];
   return (
     <Desk active="Audit log">
-      <H1 sub="Records are append-only — nothing here can be edited or deleted.">Audit log</H1>
+      <H1 sub="Records are append-only. Nothing here can be edited or deleted.">Audit log</H1>
       <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>{['All', 'Admitted', 'Refused', 'Flagged'].map((f, i) => <span key={f} style={{ padding: '6px 14px', borderRadius: 999, background: i === 0 ? C.ink : C.field, color: i === 0 ? C.white : C.muted, fontSize: 13, fontWeight: 800 }}>{f}</span>)}</div>
       <TRow head widths={[70, 110, 'flex', 170, 190]} cells={['TIME', 'OUTCOME', 'REASON', 'GUARD', 'HOST']} />
       {rows.map((r, i) => (
@@ -412,7 +412,7 @@ export function GuardProfilePage({ pressAt = 50 }: { pressAt?: number }) {
 
 export function PaymentsPage() {
   const rows: [string, string, string, string, string, string][] = [
-    ['1 Dec', 'owner1021@example.com', 'Card', 'Dec 2026 – Nov 2027', 'R 22 200', 'Successful'],
+    ['1 Dec', 'owner1021@example.com', 'Card', 'Dec 2026 to Nov 2027', 'R 22 200', 'Successful'],
     ['2 Dec', 'owner1022@example.com', 'Card', 'Dec 2026', 'R 1 850', 'Successful'],
     ['3 Dec', 'owner1024@example.com', 'Card', 'Dec 2026', 'R 1 850', 'Failed'],
   ];
@@ -452,7 +452,7 @@ export const MailBtn = ({ children }: { children: ReactNode }) => (
 
 export function HouseCodeEmail({ delay = 0 }: { delay?: number }) {
   return (
-    <Email subject={`House ${HOUSE} at ${useEstate()} — your house code`} to="owner1021@example.com" delay={delay}>
+    <Email subject={`House ${HOUSE} at ${useEstate()}: your house code`} to="owner1021@example.com" delay={delay}>
       Your house code is <b style={{ fontSize: 26, letterSpacing: '0.1em' }}>{HOUSE_CODE}</b>. Give it to the people living in the house: with the estate code, it lets them ask to join in the My Estate Access app.
     </Email>
   );

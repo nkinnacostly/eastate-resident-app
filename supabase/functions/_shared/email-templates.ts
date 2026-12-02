@@ -208,7 +208,7 @@ export function estateAdminWelcome(v: {
     ) +
     codeBlock(`${v.estateName} join code`, v.estateJoinCode) +
     muted(
-      'Residents need this code to request access to the estate, along with the code for their own house. Share it with residents — not with visitors.',
+      'Residents need this code to request access to the estate, along with the code for their own house. Share it with residents, not with visitors.',
     );
 
   const cta = v.setPasswordUrl
@@ -244,7 +244,7 @@ export function estateAdminWelcome(v: {
         ? `Set your password: ${v.setPasswordUrl}\n(This link expires in 24 hours. If it has expired, use "Forgot password" at ${v.dashboardUrl}.)`
         : `Open your dashboard: ${v.dashboardUrl}`,
       '',
-      '—',
+      '',
       'You are receiving this because your estate uses myestateaccess for visitor access.',
       'Privacy policy: https://myestateaccess.com/privacy',
       'Questions: hello@myestateaccess.com',
@@ -343,7 +343,7 @@ export function guardInvite(v: { estateName: string | null }): RenderedEmail {
     p('Hi,') +
     p(`You have been invited to work the gate${at} on myestateaccess.`) +
     p(
-      'To accept, open the myestateaccess guard app and sign in with your existing account — the same email and password you already use. The invitation is waiting there; accept it and you can start your shift.',
+      'To accept, open the myestateaccess guard app and sign in with your existing account, using the same email and password you already use. The invitation is waiting there; accept it and you can start your shift.',
     ) +
     muted('Nothing changes until you accept. Your account stays exactly as it is.');
 
@@ -394,15 +394,15 @@ export function landlordWelcome(v: {
       `<strong>${esc(v.estateName)}</strong> has registered <strong>House ${esc(v.houseNumber)}</strong> on myestateaccess, the system the estate uses to let visitors through the gate.`,
     ) +
     p(
-      'Anyone living at this house — you, or your tenants — uses the code below to link their account to it. They will also need the estate join code, which the estate provides.',
+      'Anyone living at this house (you, or your tenants) uses the code below to link their account to it. They will also need the estate join code, which the estate provides.',
     ) +
     codeBlock(`House ${v.houseNumber} code`, v.houseCode) +
     muted(
-      'Keep this for your records and give it only to people who live at the house. It is not a visitor code and will not open the gate on its own — an estate administrator approves every person who uses it.',
+      'Keep this for your records and give it only to people who live at the house. It is not a visitor code and will not open the gate on its own. An estate administrator approves every person who uses it.',
     );
 
   return {
-    subject: `House ${v.houseNumber} at ${v.estateName} — your house code`,
+    subject: `House ${v.houseNumber} at ${v.estateName}: your house code`,
     html: shell({
       preheader: `House ${v.houseNumber} has been registered. Your house code is ${v.houseCode}.`,
       heading: 'Your house is registered',
@@ -416,20 +416,20 @@ export function landlordWelcome(v: {
       '',
       `${v.estateName} has registered House ${v.houseNumber} on myestateaccess, the system the estate uses to let visitors through the gate.`,
       '',
-      'Anyone living at this house — you, or your tenants — uses the code below to link their account to it.',
+      'Anyone living at this house (you, or your tenants) uses the code below to link their account to it.',
       'They will also need the estate join code, which the estate provides.',
       '',
       `HOUSE ${v.houseNumber.toUpperCase()} CODE: ${v.houseCode}`,
       '',
       'Keep this for your records and give it only to people who live at the house.',
-      'It is not a visitor code and will not open the gate on its own — an estate administrator approves every person who uses it.',
+      'It is not a visitor code and will not open the gate on its own. An estate administrator approves every person who uses it.',
       '',
       `Get the resident app: ${v.appUrl}`,
       '',
       'If you were not expecting this, someone at the estate has listed this address against your email.',
       'Reply to this message and we will look into it.',
       '',
-      '—',
+      '',
       'Privacy policy: https://myestateaccess.com/privacy',
       'Questions: hello@myestateaccess.com',
     ].join('\n'),
@@ -455,7 +455,7 @@ export function verifyEmail(v: { confirmUrl: string; otp: string }): RenderedEma
       body,
       cta: { label: 'Confirm my email', url: v.confirmUrl },
       footnote:
-        'If you did not create a myestateaccess account, you can ignore this message — nothing will be set up and no one gains access to anything.',
+        'If you did not create a myestateaccess account, you can ignore this message. Nothing will be set up and no one gains access to anything.',
     }),
     text: [
       'Confirm this address to finish setting up your myestateaccess account.',
@@ -469,10 +469,10 @@ export function verifyEmail(v: { confirmUrl: string; otp: string }): RenderedEma
       '',
       'This link and code both expire in 60 minutes.',
       '',
-      'If you did not create a myestateaccess account, you can ignore this message —',
-      'nothing will be set up and no one gains access to anything.',
+      'If you did not create a myestateaccess account, you can ignore this message.',
+      'Nothing will be set up and no one gains access to anything.',
       '',
-      '—',
+      '',
       'Privacy policy: https://myestateaccess.com/privacy',
       'Questions: hello@myestateaccess.com',
     ].join('\n'),
@@ -553,7 +553,7 @@ export function emailChange(v: {
     : 'If that was you, confirm below. Until you do, the account stays on its old address.';
   const ignore = v.side === 'current'
     ? 'If you did not ask for this, do not confirm, and change your password: someone else may be signed in to your account.'
-    : 'If you did not ask for this, ignore this message — without your confirmation the account is not moved to this address.';
+    : 'If you did not ask for this, ignore this message. Without your confirmation the account is not moved to this address.';
 
   const body =
     p(esc(lead)) +
@@ -583,7 +583,7 @@ export function emailChange(v: {
       '',
       ignore,
       '',
-      '—',
+      '',
       'Privacy policy: https://myestateaccess.com/privacy',
       'Questions: hello@myestateaccess.com',
     ].join('\n'),
@@ -622,7 +622,7 @@ export function resetPassword(v: { confirmUrl: string; otp: string }): RenderedE
       'If you did not ask for this, ignore this message and your password stays as it is.',
       'Nobody can change it without the link above.',
       '',
-      '—',
+      '',
       'Privacy policy: https://myestateaccess.com/privacy',
       'Questions: hello@myestateaccess.com',
     ].join('\n'),
@@ -682,7 +682,7 @@ export function resetPasswordCode(v: { otp: string }): RenderedEmail {
       'If you did not ask for this, ignore this message and your password stays as it is.',
       'Nobody can change it without the code above, and we will never ask you for it.',
       '',
-      '—',
+      '',
       'Privacy policy: https://myestateaccess.com/privacy',
       'Questions: hello@myestateaccess.com',
     ].join('\n'),
@@ -737,7 +737,7 @@ export function verifyEmailCode(v: { otp: string }): RenderedEmail {
       'If you did not create an account, ignore this message and nothing further will happen.',
       'We will never ask you for this code.',
       '',
-      '—',
+      '',
       'Privacy policy: https://myestateaccess.com/privacy',
       'Questions: hello@myestateaccess.com',
     ].join('\n'),
@@ -795,7 +795,7 @@ export function duesReminder(v: {
     const body =
       p(esc(greeting)) +
       p(
-        `The estate dues for <strong>${esc(where)}</strong> ${esc(when)} — <strong>${esc(v.amount)}</strong>, due ${esc(v.dueOn)}.`,
+        `The estate dues for <strong>${esc(where)}</strong> ${esc(when)}: <strong>${esc(v.amount)}</strong>, due ${esc(v.dueOn)}.`,
       ) +
       p(
         'You can settle it with the button below. No account or sign-in is needed.',
@@ -807,7 +807,7 @@ export function duesReminder(v: {
         : '');
 
     return {
-      subject: `${v.amount} due — estate dues for ${where}`,
+      subject: `${v.amount} due: estate dues for ${where}`,
       html: shell({
         preheader: `${v.amount} ${when}.`,
         heading: 'Estate dues are due',
@@ -819,7 +819,7 @@ export function duesReminder(v: {
       text: [
         greeting,
         '',
-        `The estate dues for ${where} ${when} — ${v.amount}, due ${v.dueOn}.`,
+        `The estate dues for ${where} ${when}: ${v.amount}, due ${v.dueOn}.`,
         '',
         v.payUrl ? `Pay here (no account needed): ${v.payUrl}` : '',
         '',
@@ -833,7 +833,7 @@ export function duesReminder(v: {
           : []),
         'If you no longer own this property, reply and we will pass it on to the estate.',
         '',
-        '—',
+        '',
         'Privacy policy: https://myestateaccess.com/privacy',
       ]
         .filter(Boolean)
@@ -847,7 +847,7 @@ export function duesReminder(v: {
     const body =
       p(esc(greeting)) +
       p(
-        `The estate dues for <strong>${esc(where)}</strong> ${esc(when)} — <strong>${esc(v.amount)}</strong>, due ${esc(v.dueOn)}.`,
+        `The estate dues for <strong>${esc(where)}</strong> ${esc(when)}: <strong>${esc(v.amount)}</strong>, due ${esc(v.dueOn)}.`,
       ) +
       p(
         'These dues are billed to the owner of the house rather than to you. We have written to them as well.',
@@ -872,7 +872,7 @@ export function duesReminder(v: {
       text: [
         greeting,
         '',
-        `The estate dues for ${where} ${when} — ${v.amount}, due ${v.dueOn}.`,
+        `The estate dues for ${where} ${when}: ${v.amount}, due ${v.dueOn}.`,
         '',
         'These dues are billed to the owner of the house rather than to you.',
         'We have written to them as well.',
@@ -887,7 +887,7 @@ export function duesReminder(v: {
           : []),
         `Open the app: ${v.appUrl}`,
         '',
-        '—',
+        '',
         'Privacy policy: https://myestateaccess.com/privacy',
       ].join('\n'),
     };
@@ -897,7 +897,7 @@ export function duesReminder(v: {
   const body =
     p(esc(greeting)) +
     p(
-      `Your estate dues at <strong>${esc(v.estateName)}</strong> ${esc(when)} — <strong>${esc(v.amount)}</strong>, due ${esc(v.dueOn)}.`,
+      `Your estate dues at <strong>${esc(v.estateName)}</strong> ${esc(when)}: <strong>${esc(v.amount)}</strong>, due ${esc(v.dueOn)}.`,
     ) +
     p('You can pay in the app in a few taps.') +
     (v.codesPause
@@ -907,19 +907,19 @@ export function duesReminder(v: {
       : '');
 
   return {
-    subject: `${v.amount} due — your estate dues at ${v.estateName}`,
+    subject: `${v.amount} due: your estate dues at ${v.estateName}`,
     html: shell({
       preheader: `${v.amount} ${when}.`,
       heading: 'Your estate dues are due',
       body,
       cta: { label: 'Pay in the app', url: v.appUrl },
       footnote:
-        'If you think this is a mistake, speak to your estate office — they can waive or correct a charge.',
+        'If you think this is a mistake, speak to your estate office. They can waive or correct a charge.',
     }),
     text: [
       greeting,
       '',
-      `Your estate dues at ${v.estateName} ${when} — ${v.amount}, due ${v.dueOn}.`,
+      `Your estate dues at ${v.estateName} ${when}: ${v.amount}, due ${v.dueOn}.`,
       '',
       `Pay in the app: ${v.appUrl}`,
       '',
@@ -931,7 +931,7 @@ export function duesReminder(v: {
             '',
           ]
         : []),
-      '—',
+      '',
       'Privacy policy: https://myestateaccess.com/privacy',
     ].join('\n'),
   };

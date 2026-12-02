@@ -118,7 +118,7 @@ export function LandlordSignUp() {
         </div>
 
         <p className="mt-3 text-[12px] leading-[18px] text-muted">
-          Use the address your estate has on file for you — that is how we know which houses are
+          Use the address your estate has on file for you. That is how we know which houses are
           yours. If it does not match, your dashboard will be empty and the estate office can
           correct it.
         </p>

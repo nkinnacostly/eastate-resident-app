@@ -157,7 +157,7 @@ export default function Home() {
         {live.length === 0 ? (
           <Card className="mt-3 p-4">
             <Text className="font-jk text-sub text-muted">
-              No live codes. Generate one when a visitor is on the way — it lasts six hours.
+              No live codes. Generate one when a visitor is on the way. It lasts six hours.
             </Text>
           </Card>
         ) : (

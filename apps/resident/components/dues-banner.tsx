@@ -66,7 +66,7 @@ export function DuesBanner({ status }: { status: DuesStatus }) {
             // the fear this sentence exists to remove. Overdue dues pause code
             // GENERATION and nothing else (Technical Design §5.4).
             'Your own access to the estate is not affected, and codes you have already shared still work.'
-          : 'Codes still work — this estate does not pause them for unpaid dues.'}
+          : 'Codes still work. This estate does not pause them for unpaid dues.'}
       </Text>
 
       <View className="mt-4 flex-row items-center">

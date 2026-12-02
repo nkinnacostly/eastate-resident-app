@@ -162,7 +162,7 @@ export function AgencyMonthlyReturn() {
                 ) : null}
               </div>
               <div className="text-[12px] text-muted">
-                {dayTime(r.first_shift_at)} – {dayTime(r.last_shift_at)}
+                {dayTime(r.first_shift_at)} to {dayTime(r.last_shift_at)}
               </div>
               <div className="text-[12.5px] font-bold">{Number(r.hours ?? 0).toFixed(2)}</div>
             </div>
@@ -173,7 +173,7 @@ export function AgencyMonthlyReturn() {
       <Card className="mt-4 p-4">
         <p className="text-[12.5px] leading-[19px] text-muted">
           The export lists every officer deployed this month with their licence number, period of
-          service and the site where each worked — ready to send to a client estate. Check it
+          service and the site where each worked, ready to send to a client estate. Check it
           before you send it: we can only report the shifts your officers actually started in the
           app.
         </p>

@@ -10,7 +10,7 @@ function Residents() {
   const frame = useCurrentFrame();
   return (
     <Beside
-      left={<Copy icon="people" kicker="Residents" title="Invite a guest in seconds." body="No phone calls from the gate. A code for every visitor, delivery or driver — and an alert when they arrive." />}
+      left={<Copy icon="people" kicker="Residents" title="Invite a guest in seconds." body="No phone calls from the gate. A code for every visitor, delivery or driver, and an alert when they arrive." />}
       right={
         <Phone scale={0.88} delay={6}>
           {frame < 70 ? <ResidentHome live={1} pressAt={46} /> : <CodeScreen landAt={72} />}
@@ -25,7 +25,7 @@ function Guards() {
   const frame = useCurrentFrame();
   return (
     <Beside
-      left={<Copy icon="shield" kicker="Guards" title="One phone. Plain answers." body="Type the code. The app says “Let them in” — or “Do not admit”, and why. Even with no signal." />}
+      left={<Copy icon="shield" kicker="Guards" title="One phone. Plain answers." body="Type the code. The app says “Let them in” or “Do not admit”, and why. Even with no signal." />}
       right={<Phone scale={0.88} delay={6}>{frame < 120 ? <GuardCheck from={30} to={100} /> : <Verdict ok at={122} />}</Phone>}
     />
   );
@@ -47,7 +47,7 @@ function Office() {
 function Landlords() {
   return (
     <Above
-      top={<Copy icon="house" kicker="Landlords" title="Pay dues from anywhere, for every property." size={64} body="No account needed — or sign up with the email the estate has on record." />}
+      top={<Copy icon="house" kicker="Landlords" title="Pay dues from anywhere, for every property." size={64} body="No account needed. Or sign up with the email the estate has on record." />}
       bottom={
         <Browser width={936} height={500} delay={16}>
           <LandlordView delay={20} />
@@ -60,7 +60,7 @@ function Landlords() {
 function Agencies() {
   return (
     <Above
-      top={<Copy icon="chart" kicker="Security companies" title="See their service — as counts only." size={64} body="Shifts, hours and entries. Never residents, visitors or codes." />}
+      top={<Copy icon="chart" kicker="Security companies" title="See their service as counts only." size={64} body="Shifts, hours and entries. Never residents, visitors or codes." />}
       bottom={
         <Browser width={820} height={470} delay={16}>
           <AgencyCounts delay={20} />
@@ -121,7 +121,7 @@ export function Who() {
       series="Who"
       scenes={[
         { sec: 6, el: <WIntro word="WHO" question="needs My Estate Access?" index={1} /> },
-        { sec: 7, el: <Statement kicker="Every estate gate asks" text="Who is this — and who let them in?" highlight={['Who', 'who']} /> },
+        { sec: 7, el: <Statement kicker="Every estate gate asks" text="Who is this, and who let them in?" highlight={['Who', 'who']} /> },
         { sec: 13, el: <Residents />, enter: 'slide' },
         { sec: 12, el: <Guards />, enter: 'slide' },
         { sec: 12, el: <Office />, enter: 'slide' },

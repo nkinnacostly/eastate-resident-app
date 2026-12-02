@@ -8,7 +8,7 @@ import { Card, PrimaryButton } from './ui';
 
 /** What a network failure reads as. "TypeError: Network request failed" is not a sentence. */
 const OFFLINE =
-  'This phone is offline. Answering an invitation needs a connection — try again when it is back.';
+  'This phone is offline. Answering an invitation needs a connection. Try again when it is back.';
 
 /**
  * What start-shift shows somebody who is signed in but is not a guard anywhere.

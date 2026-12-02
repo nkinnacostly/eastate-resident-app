@@ -57,8 +57,8 @@ export function DuesPayments() {
     <>
       <PageHead
         title="Payments"
-        blurb="Every dues payment at this estate — residents and landlords — with who paid, how, and what reached the estate's account. Failed attempts are listed too."
-        right={<HeadActions estate={activeEstate?.estate_name ?? '—'} />}
+        blurb="Every dues payment at this estate from residents and landlords, with who paid, how, and what reached the estate's account. Failed attempts are listed too."
+        right={<HeadActions estate={activeEstate?.estate_name ?? ''} />}
       />
 
       {error ? (
@@ -72,17 +72,17 @@ export function DuesPayments() {
       </div>
 
       <div className="mt-4 grid grid-cols-4 gap-3">
-        <Stat label="COLLECTED" value={loading ? '—' : byCurrency(totals, (r) => r.collected_minor)} />
+        <Stat label="COLLECTED" value={loading ? '…' : byCurrency(totals, (r) => r.collected_minor)} />
         {/* Distinct charges' subjects: a house where house-billed, a resident where not. */}
-        <Stat label="HOUSES / RESIDENTS PAID" value={loading ? '—' : totals.reduce((n, r) => n + r.payers, 0)} />
+        <Stat label="HOUSES / RESIDENTS PAID" value={loading ? '…' : totals.reduce((n, r) => n + r.payers, 0)} />
         <Stat
           label="FAILED ATTEMPTS"
-          value={loading ? '—' : totals.reduce((n, r) => n + r.failed, 0)}
+          value={loading ? '…' : totals.reduce((n, r) => n + r.failed, 0)}
           tone={totals.some((r) => r.failed > 0) ? 'bad' : undefined}
         />
         <Stat
           label="OUTSTANDING NOW"
-          value={loading ? '—' : totals.length ? byCurrency(totals, (r) => r.outstanding_minor) : formatMoney(0, 'NGN')}
+          value={loading ? '…' : totals.length ? byCurrency(totals, (r) => r.outstanding_minor) : formatMoney(0, 'NGN')}
           tone={totals.some((r) => r.outstanding_minor > 0) ? 'bad' : undefined}
         />
       </div>

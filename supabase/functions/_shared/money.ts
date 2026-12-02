@@ -49,5 +49,5 @@ function monthLabel(isoDate: string): string {
 /** "Monthly estate dues" or "Estate dues, 3 months (Jan 2027 – Mar 2027)". */
 export function termDescription(months: number, from: string | null, until: string | null): string {
   if (months <= 1 || !from || !until) return 'Monthly estate dues';
-  return `Estate dues, ${months} months (${monthLabel(from)} – ${monthLabel(until)})`;
+  return `Estate dues, ${months} months (${monthLabel(from)} to ${monthLabel(until)})`;
 }

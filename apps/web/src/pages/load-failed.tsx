@@ -27,7 +27,7 @@ export function LoadFailed({ detail }: { detail: string }) {
         <h1 className="text-[24px] font-extrabold tracking-tight">We could not load your estate</h1>
         <p className="mt-2 text-[13.5px] leading-[21px] text-muted">
           You are signed in as <strong className="text-ink">{session?.user.email}</strong>. Your
-          account is fine — something went wrong fetching the estates you administer.
+          account is fine. Something went wrong fetching the estates you administer.
         </p>
 
         <div className="mt-4 flex gap-2">

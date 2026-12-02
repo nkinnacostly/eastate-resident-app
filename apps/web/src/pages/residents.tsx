@@ -85,8 +85,8 @@ export function Residents() {
       setBulkNote(
         bad.length === 0
           ? `Approved ${ok} ${ok === 1 ? 'resident' : 'residents'}.`
-          : `Approved ${ok} of ${res.length}. ${bad.length} could not be approved — ` +
-            'they may have been decided by another admin already. They are still listed below.',
+          : `Approved ${ok} of ${res.length}. ${bad.length} could not be approved. ` +
+            'They may have been decided by another admin already. They are still listed below.',
       );
       await load();
     } catch (e) {
@@ -135,7 +135,7 @@ export function Residents() {
       <PageHead
         title="Residents"
         blurb="Everyone approved to make codes at this estate. Suspending a resident stops them making new ones and cancels every code they have already issued."
-        right={<HeadActions estate={activeEstate?.estate_name ?? '—'} />}
+        right={<HeadActions estate={activeEstate?.estate_name ?? ''} />}
       />
 
       {error ? (
@@ -191,7 +191,7 @@ export function Residents() {
                     {/* Resolved from the house CODE they typed, so this is a
                         fact rather than a claim — which is why it no longer
                         says "claims". */}
-                    House {r.requested_unit ?? '—'}
+                    House {r.requested_unit ?? 'not set'}
                     {r.phone ? ` · ${r.phone}` : ''}
                   </div>
                 </div>
@@ -206,7 +206,7 @@ export function Residents() {
                   disabled={busyId === r.id}
                   onClick={() => void decide(() => approveRequest(r.id), r.id)}
                 >
-                  {busyId === r.id ? 'Working…' : `Approve for house ${r.requested_unit ?? '—'}`}
+                  {busyId === r.id ? 'Working…' : r.requested_unit ? `Approve for house ${r.requested_unit}` : 'Approve'}
                 </Button>
               </div>
             ))}
@@ -238,7 +238,7 @@ export function Residents() {
         ) : (
           shown.map((p) => (
             <div key={p.membership_id} className={`${COLS} items-center border-t border-hair px-5 py-3.5`}>
-              <div className="text-[13px] font-extrabold">{p.unit ?? '—'}</div>
+              <div className="text-[13px] font-extrabold">{p.unit ?? ''}</div>
               {/* The name opens the profile. Not the whole row: it carries
                   Suspend/Restore, and a stray click on a row-link next to a
                   destructive button is how people get suspended by accident. */}
@@ -249,7 +249,7 @@ export function Residents() {
                 <Avatar name={p.full_name} />
                 <span className="truncate text-[13.5px] font-bold">{p.full_name}</span>
               </Link>
-              <div className="truncate text-[12.5px] text-muted">{p.phone ?? '—'}</div>
+              <div className="truncate text-[12.5px] text-muted">{p.phone ?? ''}</div>
               <div className="text-[13px] font-extrabold">
                 {p.live_codes}
                 <span className="font-semibold text-muted">/{MAX_ACTIVE_CODES_PER_RESIDENT}</span>

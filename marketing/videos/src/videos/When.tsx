@@ -31,7 +31,7 @@ function ADay() {
       <Frame style={{ justifyContent: 'center' }}>
         <Kicker delay={2}>Every time someone comes to the gate</Kicker>
         <Title text="A day at Palm Court." size={80} delay={6} style={{ marginTop: 16, marginBottom: 36 }} />
-        <Moment time="07:30" icon="key" title="The driver arrives" sub="A fresh code each morning — made in seconds." delay={34} />
+        <Moment time="07:30" icon="key" title="The driver arrives" sub="A fresh code each morning, made in seconds." delay={34} />
         <Moment time="10:15" icon="box" title="A courier" sub="A delivery code, with a note for the guard." delay={90} />
         <Moment time="12:40" icon="msg" title="A lunch guest" sub="Code sent on WhatsApp. Resident alerted on arrival." delay={146} />
         <Moment time="18:40" icon="clock" title="The 12:40 code dies" sub="Six hours on, used or not. Nothing left to misuse." delay={202} last />
@@ -115,7 +115,7 @@ function EveryMonth() {
 function PayAhead() {
   return (
     <Beside
-      left={<Copy icon="money" kicker="Whenever they like" title="Pay monthly — or a year ahead." body="Monthly, quarterly, half-yearly or yearly. Twelve months costs twelve times the monthly amount." />}
+      left={<Copy icon="money" kicker="Whenever they like" title="Pay monthly, or a year ahead." body="Monthly, quarterly, half-yearly or yearly. Twelve months costs twelve times the monthly amount." />}
       right={<Phone scale={0.84} delay={6}><DuesScreen pickAt={90} /></Phone>}
     />
   );
@@ -145,7 +145,7 @@ function MovesOut() {
   const toast = useIn(118, 14);
   return (
     <Above
-      top={<Copy icon="people" kicker="When someone moves out" title="Every code they made stops — at once." size={64} />}
+      top={<Copy icon="people" kicker="When someone moves out" title="Every code they made stops at once." size={64} />}
       bottom={
         <Browser width={936} height={560} delay={14}>
           <div style={{ padding: '26px 32px', position: 'relative', height: '100%' }}>
@@ -170,7 +170,7 @@ function MovesOut() {
 function AQuestion() {
   return (
     <Above
-      top={<Copy icon="list" kicker="When a question comes up" title="The record has the answer." size={70} body="Every check — and every refusal — with the time and the guard on duty." />}
+      top={<Copy icon="list" kicker="When a question comes up" title="The record has the answer." size={70} body="Every check and every refusal, with the time and the guard on duty." />}
       bottom={
         <Browser width={936} height={540} delay={16}>
           <AuditLog delay={18} />

@@ -91,7 +91,7 @@ export default function Dues() {
       message:
         `Estate dues for ${periodLabel(charge.period)}: ` +
         `${formatMoney(charge.amount_minor, charge.currency)}.\n\n` +
-        `Pay here — no account needed:\n${url}`,
+        `Pay here (no account needed):\n${url}`,
     });
   };
 
@@ -177,7 +177,7 @@ export default function Dues() {
                   </Text>
                 </View>
                 <Text className="mt-2 font-jk text-micro leading-[17px] text-muted">
-                  Due {dayLabel(summary.next_due_on ?? summary.next_period)} — that is{' '}
+                  Due {dayLabel(summary.next_due_on ?? summary.next_period)}. That is{' '}
                   {summary.grace_days} day{summary.grace_days === 1 ? '' : 's'} after the 1st.
                   {settled ? ' Once it is billed you can pay 3, 6 or 12 months at once.' : ''}
                 </Text>

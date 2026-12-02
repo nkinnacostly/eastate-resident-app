@@ -73,7 +73,7 @@ export function ResidentProfile() {
     <>
       <div className="flex items-center justify-between">
         {back}
-        <HeadActions estate={activeEstate?.estate_name ?? '—'} />
+        <HeadActions estate={activeEstate?.estate_name ?? ''} />
       </div>
 
       <DetailHead

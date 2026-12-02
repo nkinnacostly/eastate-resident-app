@@ -98,7 +98,7 @@ export function BiometricLock({
 
       <Text className="mt-3 text-center font-jk text-sub leading-[20px] text-white/60">
         {status === 'lockedOut'
-          ? 'Your phone has paused unlocking for a moment. Wait a few seconds, then try again — or use your passcode.'
+          ? 'Your phone has paused unlocking for a moment. Wait a few seconds, then try again, or use your passcode.'
           : `Unlock with ${label} to see your codes.`}
       </Text>
 

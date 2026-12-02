@@ -9,10 +9,10 @@ import { forgetVerdict, readVerdict, replaceVerdict } from '@/lib/verdicts';
 import { admitAndFlag, REJECT_COPY, type Verdict } from '@/lib/verify';
 
 function clock(iso: string | null): string {
-  if (!iso) return '—';
+  if (!iso) return '';
   const d = new Date(iso);
   return Number.isNaN(d.getTime())
-    ? '—'
+    ? ''
     : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
@@ -123,7 +123,7 @@ export default function VerdictScreen() {
                   : 'Not available offline'
               }
             />
-            <Row label="Entries" value="One — this was it" />
+            <Row label="Entries" value="One, and this was it" />
             <Row label="Checked" value={clock(verdict.issuedAt)} />
           </Card>
 

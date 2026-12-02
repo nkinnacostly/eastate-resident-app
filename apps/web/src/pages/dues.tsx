@@ -26,7 +26,7 @@ const monthLabel = (iso: string) =>
 
 const MODE_COPY: Record<DuesConfig['dues_billing_mode'], string> = {
   none: 'Not collecting dues through the app',
-  per_house: 'One charge per house — the landlord or any resident can settle it',
+  per_house: 'One charge per house, which the landlord or any resident can settle',
   per_resident: 'One charge per resident',
 };
 
@@ -95,8 +95,8 @@ export function Dues() {
       await load();
       setNotice(
         on
-          ? 'Enforcement on — residents with overdue dues cannot generate new codes.'
-          : 'Enforcement off — dues are still billed, but nobody is restricted.',
+          ? 'Enforcement on. Residents with overdue dues cannot generate new codes.'
+          : 'Enforcement off. Dues are still billed, but nobody is restricted.',
       );
     } catch (e) {
       setError((e as Error).message);
@@ -126,7 +126,7 @@ export function Dues() {
       await load();
       setNotice(
         draft.mode === 'none'
-          ? 'Saved — this estate no longer bills dues through the app.'
+          ? 'Saved. This estate no longer bills dues through the app.'
           : raised > 0
             ? `Saved. ${raised} ${raised === 1 ? 'charge' : 'charges'} raised for this month.`
             : 'Saved. This month was already billed, so no new charges were raised.',
@@ -148,7 +148,7 @@ export function Dues() {
       // an admin believe a bill had been chased when it had not.
       setNotice(
         n === 0
-          ? 'Nobody to remind — no landlord email or resident account is on record for this charge.'
+          ? 'Nobody to remind. No landlord email or resident account is on record for this charge.'
           : `Reminder sent to ${n} ${n === 1 ? 'person' : 'people'}.`,
       );
     } catch (e) {
@@ -160,7 +160,7 @@ export function Dues() {
 
   const waive = async (charge: AdminDuesCharge) => {
     const reason = window.prompt(
-      `Waive ${formatMoney(charge.amount_minor, charge.currency)} for ${monthLabel(charge.period)}?\n\nRecord why — it stays on the charge.`,
+      `Waive ${formatMoney(charge.amount_minor, charge.currency)} for ${monthLabel(charge.period)}?\n\nRecord why. It stays on the charge.`,
     );
     if (!reason?.trim()) return;
     try {
@@ -183,7 +183,7 @@ export function Dues() {
       <PageHead
         title="Dues"
         blurb="Monthly estate dues, who owes what, and whether unpaid dues pause a resident's ability to generate visitor codes."
-        right={<HeadActions estate={activeEstate?.estate_name ?? '—'} />}
+        right={<HeadActions estate={activeEstate?.estate_name ?? ''} />}
       />
 
       {error ? (
@@ -335,18 +335,18 @@ export function Dues() {
               PAUSE CODES WHEN DUES ARE OVERDUE
             </div>
             <div className="mt-2 text-[14px] font-bold">
-              {enforcing ? 'On' : 'Off — dues are billed, nobody is restricted'}
+              {enforcing ? 'On' : 'Off: dues are billed, nobody is restricted'}
             </div>
             <p className="mt-2 max-w-prose text-[12.5px] leading-[19px] text-muted">
               <strong className="text-ink">This applies automatically.</strong> Once on, any
               resident whose dues go overdue is paused as soon as the grace period ends, and
-              unpaused the moment they pay — there is nothing to switch on per resident. Their own
+              unpaused the moment they pay. There is nothing to switch on per resident. Their own
               access to the estate is never affected, and codes they have already issued keep
               working until they expire.
             </p>
             <p className="mt-2 max-w-prose text-[12.5px] leading-[19px] text-muted">
               Withholding a service over unpaid levies is a decision your scheme&apos;s rules have
-              to support. Record what authorises it — a resident or an adjudicator may ask.
+              to support. Record what authorises it. A resident or an adjudicator may ask.
             </p>
             <input
               value={basis}
@@ -397,7 +397,7 @@ export function Dues() {
               <div key={r.id} className={`${COLS} items-center border-t border-hair px-4 py-3`}>
                 <div className="text-[12.5px] font-bold text-muted">{monthLabel(r.period)}</div>
                 <div className="truncate text-[13px]">
-                  {r.house_number ? `House ${r.house_number}` : (r.resident_name ?? '—')}
+                  {r.house_number ? `House ${r.house_number}` : (r.resident_name ?? '')}
                 </div>
                 <div className="text-[12.5px] font-bold">
                   {formatMoney(r.amount_minor, r.currency)}
