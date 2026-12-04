@@ -4,6 +4,7 @@ import { FORMATS, FPS, INTRO_TOTAL, TOTAL } from './kit';
 import { ART, BROCHURE_ESTATE, FRAME } from './trustees/BrochureArt';
 import { EstateName } from './trustees/screens';
 import { Film, filmFrames } from './trustees/Film';
+import { Avatar } from './social/Avatar';
 import { Swing, SWING_SECONDS } from './social/Swing';
 import { Intro } from './videos/Intro';
 import { What } from './videos/What';
@@ -26,6 +27,8 @@ const VIDEOS = [
 export function Root() {
   return (
     <>
+      {/* The square profile picture, rendered as a still. */}
+      <Composition id="Avatar" component={Avatar} durationInFrames={1} fps={FPS} width={1080} height={1080} />
       {/* A five second loop for Reels, TikTok and LinkedIn: the arm wipes one
           headline into the other. Loops seamlessly, so it is posted on repeat. */}
       <Composition id="Swing" component={Swing} durationInFrames={SWING_SECONDS * FPS} fps={FPS} width={1080} height={1920} />
