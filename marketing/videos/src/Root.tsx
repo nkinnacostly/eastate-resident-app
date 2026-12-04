@@ -4,6 +4,7 @@ import { FORMATS, FPS, INTRO_TOTAL, TOTAL } from './kit';
 import { ART, BROCHURE_ESTATE, FRAME } from './trustees/BrochureArt';
 import { EstateName } from './trustees/screens';
 import { Film, filmFrames } from './trustees/Film';
+import { Swing, SWING_SECONDS } from './social/Swing';
 import { Intro } from './videos/Intro';
 import { What } from './videos/What';
 import { When } from './videos/When';
@@ -25,6 +26,9 @@ const VIDEOS = [
 export function Root() {
   return (
     <>
+      {/* A five second loop for Reels, TikTok and LinkedIn: the arm wipes one
+          headline into the other. Loops seamlessly, so it is posted on repeat. */}
+      <Composition id="Swing" component={Swing} durationInFrames={SWING_SECONDS * FPS} fps={FPS} width={1080} height={1920} />
       {/* The trustees' walkthrough: 16:9, under ten minutes, captions and music. */}
       <Composition id="Trustees" component={Film} durationInFrames={filmFrames()} fps={FPS} width={1920} height={1080} />
       <Composition id="Trustees-9x16" component={Film} durationInFrames={filmFrames()} fps={FPS} width={1080} height={1920} />
