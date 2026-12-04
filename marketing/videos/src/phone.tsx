@@ -12,7 +12,12 @@ import { C, FONT, Icon, KeyGlyph, pop, rise, useIn, useProgress } from './kit';
 
 export const CHARSET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
-export function Phone({ children, scale = 1, style, delay = 0 }: { children: ReactNode; scale?: number; style?: CSSProperties; delay?: number }) {
+/**
+ * `statusColor` exists because the status bar is drawn by the phone, not by
+ * the screen inside it: a dark screen (the lock screen, the guard's Check)
+ * leaves the clock dark on dark and it disappears. Pass C.white for those.
+ */
+export function Phone({ children, scale = 1, style, delay = 0, time = '9:41', statusColor }: { children: ReactNode; scale?: number; style?: CSSProperties; delay?: number; time?: string; statusColor?: string }) {
   const p = useIn(delay, 18);
   const w = 400 + 28;
   const h = 860 + 28;
@@ -33,7 +38,7 @@ export function Phone({ children, scale = 1, style, delay = 0 }: { children: Rea
       >
         <div style={{ width: 400, height: 860, borderRadius: 52, overflow: 'hidden', background: C.canvas, position: 'relative', fontFamily: FONT, color: C.ink }}>
           <div style={{ position: 'absolute', top: 12, left: '50%', marginLeft: -62, width: 124, height: 34, borderRadius: 20, background: '#0b0c0e', zIndex: 20 }} />
-          <div style={{ position: 'absolute', top: 18, left: 34, fontSize: 17, fontWeight: 700, zIndex: 19 }}>9:41</div>
+          <div style={{ position: 'absolute', top: 18, left: 34, fontSize: 17, fontWeight: 700, zIndex: 19, color: statusColor }}>{time}</div>
           {children}
         </div>
       </div>
