@@ -4,7 +4,10 @@ import { FORMATS, FPS, INTRO_TOTAL, TOTAL } from './kit';
 import { ART, BROCHURE_ESTATE, FRAME } from './trustees/BrochureArt';
 import { EstateName } from './trustees/screens';
 import { Film, filmFrames } from './trustees/Film';
+import { AGM_CARDS, AGMCard } from './social/AGM';
 import { Avatar } from './social/Avatar';
+import { GateCall, GATE_CALL_SECONDS } from './social/GateCall';
+import { Offline, OFFLINE_SECONDS } from './social/Offline';
 import { Swing, SWING_SECONDS } from './social/Swing';
 import { Intro } from './videos/Intro';
 import { What } from './videos/What';
@@ -32,6 +35,14 @@ export function Root() {
       {/* A five second loop for Reels, TikTok and LinkedIn: the arm wipes one
           headline into the other. Loops seamlessly, so it is posted on repeat. */}
       <Composition id="Swing" component={Swing} durationInFrames={SWING_SECONDS * FPS} fps={FPS} width={1080} height={1920} />
+      {/* Instagram posts. Reels render without a music bed on purpose: trending
+          audio is picked in the app at posting time, and a baked-in track
+          blocks it. The carousel renders as stills at frame 0. */}
+      <Composition id="GateCall" component={GateCall} durationInFrames={GATE_CALL_SECONDS * FPS} fps={FPS} width={1080} height={1920} />
+      <Composition id="Offline" component={Offline} durationInFrames={OFFLINE_SECONDS * FPS} fps={FPS} width={1080} height={1920} />
+      {AGM_CARDS.map((_, i) => (
+        <Composition key={i} id={`AGM-${i}`} component={AGMCard} defaultProps={{ index: i }} durationInFrames={1} fps={FPS} width={1080} height={1350} />
+      ))}
       {/* The trustees' walkthrough: 16:9, under ten minutes, captions and music. */}
       <Composition id="Trustees" component={Film} durationInFrames={filmFrames()} fps={FPS} width={1920} height={1080} />
       <Composition id="Trustees-9x16" component={Film} durationInFrames={filmFrames()} fps={FPS} width={1080} height={1920} />

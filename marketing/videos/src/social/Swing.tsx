@@ -36,6 +36,7 @@ import { Audio } from '@remotion/media';
 import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 
 import { C, FONT, KeyGlyph, Logo } from '../kit';
+import { Backdrop } from './stage';
 
 export const SWING_SECONDS = 5;
 
@@ -77,30 +78,6 @@ const TYPE = {
   textShadow: '0 12px 0 #0a0b0d',
   whiteSpace: 'pre',
 } as const;
-
-/**
- * Flat ground, one cool lime wash low behind the arm, a grid fading out at the
- * edges. Nothing in it moves: the arm is the only motion in the frame, and a
- * drifting glow would compete with it over five seconds. Being still is also
- * what lets the wipe repaint it without the copy and the original disagreeing.
- */
-function Backdrop() {
-  return (
-    <AbsoluteFill style={{ backgroundColor: C.ink }}>
-      <AbsoluteFill
-        style={{ background: 'radial-gradient(ellipse 70% 38% at 50% 72%, rgba(205,242,74,0.06) 0%, transparent 85%)' }}
-      />
-      <AbsoluteFill
-        style={{
-          opacity: 0.3,
-          backgroundImage: `linear-gradient(${C.ink2} 1px, transparent 1px), linear-gradient(90deg, ${C.ink2} 1px, transparent 1px)`,
-          backgroundSize: '90px 90px',
-          maskImage: 'radial-gradient(circle at 50% 50%, black 15%, transparent 72%)',
-        }}
-      />
-    </AbsoluteFill>
-  );
-}
 
 /** The headline block, as a flat line of text per row. Both layers share it. */
 function Headline({ lines, color }: { lines: string[]; color: string }) {

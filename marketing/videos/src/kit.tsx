@@ -347,6 +347,7 @@ const ICONS: Record<string, ReactNode> = {
   link: (<><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></>),
   gate: (<><path d="M4 20V5M20 20V5M4 8h16M8 8v12M12 8v12M16 8v12" /></>),
   phone: (<><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></>),
+  plane: (<><path d="M12 2.6c.9 0 1.5 1 1.5 2.2v3.9l7.3 4.2v2.3l-7.3-2.1v4.2l2.5 1.9v1.7L12 19.7l-4 1.2v-1.7l2.5-1.9v-4.2L3.2 15.2v-2.3l7.3-4.2V4.8c0-1.2.6-2.2 1.5-2.2z" /></>),
   list: (<><path d="M9 6h11M9 12h11M9 18h11" /><circle cx="4.5" cy="6" r="1" /><circle cx="4.5" cy="12" r="1" /><circle cx="4.5" cy="18" r="1" /></>),
   chart: (<><path d="M4 20V4M4 20h16" /><path d="M8 16v-4M12 16V8M16 16v-6" /></>),
   flag: (<><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></>),
