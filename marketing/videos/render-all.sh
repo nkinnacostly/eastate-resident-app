@@ -21,7 +21,7 @@ case $format in
   *) echo "unknown format: $format (9x16 or 4x5)" >&2; exit 1 ;;
 esac
 mkdir -p "out/$format"
-for id in ${*:-Intro Who What Why Where When Swing GateCall Offline}; do
+for id in ${*:-Intro Who What Why Where When Swing GateCall Offline GroupCode}; do
   case $id in
     Intro) n=00 ;; Who) n=01 ;; What) n=02 ;; Why) n=03 ;; Where) n=04 ;; When) n=05 ;;
     # The five second loop. 9:16 only: it is built around a vertical arm.
@@ -30,6 +30,7 @@ for id in ${*:-Intro Who What Why Where When Swing GateCall Offline}; do
     # app at posting time and a baked-in bed would block it.
     GateCall) n=21; [ "$format" = 9x16 ] || { echo 'GateCall is 9:16 only' >&2; exit 1; } ;;
     Offline) n=22; [ "$format" = 9x16 ] || { echo 'Offline is 9:16 only' >&2; exit 1; } ;;
+    GroupCode) n=23; [ "$format" = 9x16 ] || { echo 'GroupCode is 9:16 only' >&2; exit 1; } ;;
     *) echo "unknown composition: $id" >&2; exit 1 ;;
   esac
   name=$(echo "$id" | tr '[:upper:]' '[:lower:]')

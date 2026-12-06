@@ -48,7 +48,7 @@ export const AGM_CARDS: Card[] = [
   {
     n: '04',
     title: 'The gate log for the year',
-    body: 'Not the exercise book. A record you can actually read: who came, which house let them in, what time, and which entries were refused. If an incident is ever reviewed, this is the only thing that holds up.',
+    body: 'A log where every row carries the same shared code tells you nothing. You need who came, which house let them in, what time, and which entries were refused. If an incident is ever reviewed, this is the only thing that holds up.',
   },
   {
     n: '05',

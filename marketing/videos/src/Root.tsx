@@ -7,6 +7,7 @@ import { Film, filmFrames } from './trustees/Film';
 import { AGM_CARDS, AGMCard } from './social/AGM';
 import { Avatar } from './social/Avatar';
 import { GateCall, GATE_CALL_SECONDS } from './social/GateCall';
+import { GroupCode, GROUP_CODE_SECONDS } from './social/GroupCode';
 import { Offline, OFFLINE_SECONDS } from './social/Offline';
 import { Swing, SWING_SECONDS } from './social/Swing';
 import { Intro } from './videos/Intro';
@@ -40,6 +41,7 @@ export function Root() {
           blocks it. The carousel renders as stills at frame 0. */}
       <Composition id="GateCall" component={GateCall} durationInFrames={GATE_CALL_SECONDS * FPS} fps={FPS} width={1080} height={1920} />
       <Composition id="Offline" component={Offline} durationInFrames={OFFLINE_SECONDS * FPS} fps={FPS} width={1080} height={1920} />
+      <Composition id="GroupCode" component={GroupCode} durationInFrames={GROUP_CODE_SECONDS * FPS} fps={FPS} width={1080} height={1920} />
       {AGM_CARDS.map((_, i) => (
         <Composition key={i} id={`AGM-${i}`} component={AGMCard} defaultProps={{ index: i }} durationInFrames={1} fps={FPS} width={1080} height={1350} />
       ))}

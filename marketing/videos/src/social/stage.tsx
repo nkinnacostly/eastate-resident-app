@@ -65,12 +65,15 @@ export function Headline({
   top = 300,
   at = 0,
   color = C.lime,
+  size = 112,
 }: {
   big: string;
   small?: string;
   top?: number;
   at?: number;
   color?: string;
+  /** Drop this for a line long enough to wrap; the block must clear the phone. */
+  size?: number;
 }) {
   const p = interpolate(useCurrentFrame() - at, [0, 9], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
@@ -85,7 +88,7 @@ export function Headline({
         transform: `translateY(${(1 - p) * 18}px)`,
       }}
     >
-      <div style={{ fontSize: 112, fontWeight: 800, letterSpacing: '-0.03em', color, lineHeight: '116px' }}>{big}</div>
+      <div style={{ fontSize: size, fontWeight: 800, letterSpacing: '-0.03em', color, lineHeight: `${Math.round(size * 1.04)}px` }}>{big}</div>
       {small ? (
         <div style={{ marginTop: 22, fontSize: 36, fontWeight: 700, letterSpacing: '0.1em', color: C.white, lineHeight: 1.3 }}>
           {small}
