@@ -45,11 +45,11 @@ function chapters(): ReactNode[][] {
     ],
     // 1 Why it exists
     [
-      <Statement key="a" kicker="Why it exists" text="Most estate gates still run on a register, a phone call and a guess." />,
+      <Statement key="a" kicker="Why it exists" text="Most estate gates still run on one shared code and a phone call." />,
       <Tiles key="b" kicker="At the gate today" title="Three things go wrong" tiles={[
-        { icon: 'people', title: 'Anyone can give any name', text: 'A visitor names a resident and walks in. Nothing ties them to an invitation.' },
-        { icon: 'phone', title: 'The guard calls, nobody answers', text: 'The visitor waits at the boom while a resident’s phone rings out.' },
-        { icon: 'list', title: 'A register nobody can search', text: 'After an incident, no one can say who came in, whose guest, or which guard let them in.' },
+        { icon: 'people', title: 'One code, and everyone has it', text: 'The day’s code goes to the residents’ group and is forwarded out of it within minutes. Changing it tomorrow does not un-send it today.' },
+        { icon: 'phone', title: 'The guard calls, nobody answers', text: 'The visitor was never in the group, so they wait at the boom while a resident’s phone rings out.' },
+        { icon: 'list', title: 'A record that cannot say who', text: 'Every entry carries the same code. After an incident, no one can say whose guest the visitor was, or which house let them in.' },
       ]} />,
       <Statement key="c" kicker="The idea" text="Give visitors a code, not your gate." highlight={['code,']} sub="A resident sends a one-time code. The guard checks it in seconds. Every check is on record. And levies can be paid in the same app." />,
     ],
