@@ -1,0 +1,222 @@
+{
+  "_comment": "Which frame of which film each feature card is a still of. The cards are published in apps/site/social and had drifted out of step with the films twice, because this map only ever existed in somebody's head: a copy change re-rendered the films and left the cards showing the old words. Regenerate them all with `sh render-cards.sh` after any copy change. Frames were chosen in the middle of the run where a scene is held, so there is room to move either way without catching a transition.",
+  "format": "4x5",
+  "cards": {
+    "mea-01-the-gate-calls.png": {
+      "composition": "Intro",
+      "frame": 293,
+      "held": [
+        274,
+        313
+      ]
+    },
+    "mea-02-no-signal.png": {
+      "composition": "What",
+      "frame": 1312,
+      "held": [
+        1274,
+        1351
+      ]
+    },
+    "mea-03-one-code.png": {
+      "composition": "Who",
+      "frame": 618,
+      "held": [
+        599,
+        638
+      ]
+    },
+    "mea-04-the-audit-log.png": {
+      "composition": "Why",
+      "frame": 1298,
+      "held": [
+        1278,
+        1318
+      ]
+    },
+    "mea-05-at-the-gate.png": {
+      "composition": "What",
+      "frame": 951,
+      "held": [
+        917,
+        985
+      ]
+    },
+    "mea-06-estate-office.png": {
+      "composition": "Who",
+      "frame": 1650,
+      "held": [
+        1632,
+        1669
+      ]
+    },
+    "mea-07-a-day-at-palm-court.png": {
+      "composition": "When",
+      "frame": 1647,
+      "held": [
+        1619,
+        1676
+      ]
+    },
+    "mea-08-run-dues.png": {
+      "composition": "Who",
+      "frame": 1944,
+      "held": [
+        1930,
+        1958
+      ]
+    },
+    "mea-09-landlords.png": {
+      "composition": "Who",
+      "frame": 2188,
+      "held": [
+        2164,
+        2213
+      ]
+    },
+    "mea-10-three-pieces.png": {
+      "composition": "What",
+      "frame": 1699,
+      "held": [
+        1665,
+        1734
+      ]
+    },
+    "mea-11-guard-app.png": {
+      "composition": "What",
+      "frame": 601,
+      "held": [
+        556,
+        647
+      ]
+    },
+    "mea-12-one-shared-code.png": {
+      "composition": "Why",
+      "frame": 384,
+      "held": [
+        341,
+        428
+      ]
+    },
+    "mea-13-get-the-app.png": {
+      "composition": "Where",
+      "frame": 699,
+      "held": [
+        677,
+        721
+      ]
+    },
+    "mea-14-dues-per-house.png": {
+      "composition": "Who",
+      "frame": 1398,
+      "held": [
+        1376,
+        1420
+      ]
+    },
+    "mea-15-someone-at-the-gate.png": {
+      "composition": "Intro",
+      "frame": 101,
+      "held": [
+        91,
+        112
+      ]
+    },
+    "mea-16-any-web-browser.png": {
+      "composition": "Where",
+      "frame": 1097,
+      "held": [
+        1070,
+        1125
+      ]
+    },
+    "mea-17-neighbours-chasing-neighbours.png": {
+      "composition": "Why",
+      "frame": 693,
+      "held": [
+        656,
+        731
+      ]
+    },
+    "mea-18-send-it-to-the-visitor.png": {
+      "composition": "Intro",
+      "frame": 719,
+      "held": [
+        696,
+        742
+      ]
+    },
+    "mea-19-on-an-invitation.png": {
+      "composition": "Why",
+      "frame": 1002,
+      "held": [
+        962,
+        1042
+      ]
+    },
+    "mea-20-plain-answers.png": {
+      "composition": "Who",
+      "frame": 900,
+      "held": [
+        865,
+        935
+      ]
+    },
+    "mea-21-a-day-at-palm-court.png": {
+      "composition": "When",
+      "frame": 412,
+      "held": [
+        374,
+        450
+      ]
+    },
+    "mea-22-landlord-inbox.png": {
+      "composition": "Where",
+      "frame": 1501,
+      "held": [
+        1481,
+        1521
+      ]
+    },
+    "mea-23-one-system.png": {
+      "composition": "Intro",
+      "frame": 446,
+      "held": [
+        431,
+        462
+      ]
+    },
+    "mea-24-outage-never-closes.png": {
+      "composition": "Why",
+      "frame": 1598,
+      "held": [
+        1560,
+        1636
+      ]
+    },
+    "mea-25-resident-gets-an-alert.png": {
+      "composition": "Intro",
+      "frame": 1003,
+      "held": [
+        994,
+        1013
+      ]
+    },
+    "mea-26-dues-on-time.png": {
+      "composition": "Intro",
+      "frame": 1280,
+      "held": [
+        1266,
+        1295
+      ]
+    },
+    "mea-27-a-code-not-your-gate.png": {
+      "composition": "Intro",
+      "frame": 1739,
+      "held": [
+        1707,
+        1772
+      ]
+    }
+  }
+}
