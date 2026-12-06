@@ -2,12 +2,14 @@
 
 > Visitor management for gated residential estates across Africa. A resident generates a short one-time code, sends it to their visitor by WhatsApp or SMS, and the guard verifies it at the gate, including when there is no internet connection.
 
-At most estate gates today, a visitor names a house and the guard phones the
-resident (or the visitor phones their host from the gate) before letting them
-in. myestateaccess replaces that call. The problems it exists to solve are that
-an unanswered call leaves a visitor stuck at the gate, that a house number
-proves nothing about who the resident expected, and that nobody can say
-afterwards who was let in, by whom, or on whose word.
+Most estates today run on one shared code and a phone call. Somebody posts the
+day's gate code to the estate WhatsApp group, it admits anybody until midnight,
+and a visitor who never received it phones their host from the gate instead.
+myestateaccess replaces both. The problems it exists to solve are that a code
+shared with a whole group is already in screenshots and forwarded chats and
+cannot be recalled, that it still ends in a phone call because the visitor is
+not in the group, and that every entry it produces looks identical in the log,
+so nobody can say afterwards which house let the visitor in.
 
 The same platform collects estate dues: residents pay in the app and landlords
 from an emailed link, and the money settles into the estate's own bank account.
