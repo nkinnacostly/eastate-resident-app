@@ -6,6 +6,7 @@ import { EstateName } from './trustees/screens';
 import { Film, filmFrames } from './trustees/Film';
 import { AGM_CARDS, AGMCard } from './social/AGM';
 import { Avatar } from './social/Avatar';
+import { FLYERS, FLYER_FRAME, FlyerCard } from './social/Flyers';
 import { GateCall, GATE_CALL_SECONDS } from './social/GateCall';
 import { GroupCode, GROUP_CODE_SECONDS } from './social/GroupCode';
 import { Offline, OFFLINE_SECONDS } from './social/Offline';
@@ -42,6 +43,11 @@ export function Root() {
       <Composition id="GateCall" component={GateCall} durationInFrames={GATE_CALL_SECONDS * FPS} fps={FPS} width={1080} height={1920} />
       <Composition id="Offline" component={Offline} durationInFrames={OFFLINE_SECONDS * FPS} fps={FPS} width={1080} height={1920} />
       <Composition id="GroupCode" component={GroupCode} durationInFrames={GROUP_CODE_SECONDS * FPS} fps={FPS} width={1080} height={1920} />
+      {/* The December and January flyer set, one still each. Rendered at
+          FLYER_FRAME, not 0: the phone mockups spring in. */}
+      {FLYERS.map((f, i) => (
+        <Composition key={f.id} id={`Flyer-${i}`} component={FlyerCard} defaultProps={{ index: i }} durationInFrames={FLYER_FRAME + 1} fps={FPS} width={1080} height={1350} />
+      ))}
       {AGM_CARDS.map((_, i) => (
         <Composition key={i} id={`AGM-${i}`} component={AGMCard} defaultProps={{ index: i }} durationInFrames={1} fps={FPS} width={1080} height={1350} />
       ))}

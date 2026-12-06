@@ -1,0 +1,854 @@
+/**
+ * The December and January flyer set: one still per scheduled post.
+ *
+ * Rendered, not designed in a canvas tool, for the same reason the feature
+ * cards are: copy changes, and a flyer that cannot be re-rendered from the
+ * words it contains goes stale the moment the argument moves on. Every flyer
+ * here is a row in FLYERS, so a wording fix is a one-line edit and
+ * `sh render-flyers.sh --publish` puts the new file where the old one was.
+ *
+ * 1080x1350, which is the tallest shape Instagram shows in the feed, and the
+ * same shape as the AGM carousel so the grid stays even.
+ *
+ * Rendered at FLYER_FRAME, late enough that every spring in Phone has settled.
+ * Do not render these at frame 0.
+ *
+ * Four templates, drawn from the poster references the brand was briefed on:
+ *   poster   a type-led editorial poster: spine, giant headline, list, art
+ *   card     a flat colour field holding a rounded card of copy
+ *   layered  big sentence-case headline with tags overlapping it
+ *   stat     one number doing all the work
+ *   season   Christmas, New Year and new month greetings
+ */
+import { AbsoluteFill } from 'remotion';
+
+import { C, FONT, Icon, KeyGlyph } from '../kit';
+import { Phone } from '../phone';
+
+/** Late enough for every spring to have settled. */
+export const FLYER_FRAME = 230;
+
+const M = 76;
+
+type Tone = 'ink' | 'canvas' | 'lime' | 'coral';
+type Art = 'code' | 'verdict' | 'log' | 'none';
+
+export type Flyer = {
+  /** The published file name, without extension. */
+  id: string;
+  tpl: 'poster' | 'card' | 'layered' | 'stat' | 'season';
+  tone?: Tone;
+  kicker?: string;
+  /** Line breaks are deliberate: they are where the sense breaks, not where it wraps. */
+  title: string;
+  /** Lines from this index are drawn in the accent colour. */
+  accent?: number;
+  size?: number;
+  body?: string;
+  list?: string[];
+  stat?: { n: string; label: string };
+  tags?: { text: string; top: number; left: number; rot: number; tone?: 'lime' | 'coral' | 'white' }[];
+  badge?: string;
+  stores?: boolean;
+  art?: Art;
+  foot?: string;
+};
+
+// ─── Pieces ──────────────────────────────────────────────────────────────────
+
+const paper = (t: Tone) => (t === 'canvas' ? C.canvas : t === 'lime' ? C.lime : t === 'coral' ? C.coral : C.ink);
+const onPaper = (t: Tone) => (t === 'ink' ? C.white : C.ink);
+/** The accent has to clear the paper it sits on, so it flips on light grounds. */
+const accentOn = (t: Tone) => (t === 'ink' ? C.lime : t === 'lime' ? C.ink : t === 'coral' ? C.white : C.coral);
+
+/** The rotated address down the left edge, as the poster reference runs it. */
+function Spine({ tone }: { tone: Tone }) {
+  const fg = tone === 'ink' ? C.muted2 : 'rgba(22,24,28,0.5)';
+  return (
+    <div style={{ position: 'absolute', left: 46, top: 560, transformOrigin: '0 0', transform: 'rotate(-90deg)', display: 'flex', alignItems: 'center', gap: 18 }}>
+      <div style={{ width: 56, height: 3, background: fg }} />
+      <span style={{ fontSize: 23, fontWeight: 700, letterSpacing: '0.2em', color: fg, whiteSpace: 'nowrap' }}>WWW.MYESTATEACCESS.COM</span>
+    </div>
+  );
+}
+
+/** The arch the product sits in front of, lifted from the poster reference. */
+function Arch({ color, size = 460, style }: { color: string; size?: number; style?: React.CSSProperties }) {
+  return <div style={{ position: 'absolute', width: size, height: size * 1.18, borderRadius: `${size / 2}px ${size / 2}px 26px 26px`, background: color, ...style }} />;
+}
+
+function Dots({ color }: { color: string }) {
+  return (
+    <div style={{ position: 'absolute', right: 52, top: 470, display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} style={{ width: 13, height: 13, borderRadius: 7, background: i === 0 ? C.coral : color, opacity: i === 0 ? 1 : 0.55 }} />
+      ))}
+    </div>
+  );
+}
+
+/** The contact strip every flyer closes on, so a screenshot still carries it. */
+function FooterRow({ tone }: { tone: Tone }) {
+  const fg = onPaper(tone);
+  const rule = tone === 'ink' ? C.ink3 : 'rgba(22,24,28,0.16)';
+  const items: [string, string, string][] = [
+    ['globe', 'VISIT', 'myestateaccess.com'],
+    ['msg', 'WHATSAPP', '+234 812 220 4698'],
+  ];
+  return (
+    <div style={{ position: 'absolute', left: M, right: M, bottom: M }}>
+      <div style={{ height: 2, background: rule, marginBottom: 26 }} />
+      <div style={{ display: 'flex', gap: 54, alignItems: 'center' }}>
+        {items.map(([icon, label, value]) => (
+          <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <div style={{ width: 46, height: 46, borderRadius: 23, border: `2px solid ${rule}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name={icon} size={24} color={fg} width={1.9} />
+            </div>
+            <div>
+              <div style={{ fontSize: 17, fontWeight: 800, letterSpacing: '0.16em', color: tone === 'ink' ? C.muted : 'rgba(22,24,28,0.5)' }}>{label}</div>
+              <div style={{ fontSize: 25, fontWeight: 700, color: fg, marginTop: 1 }}>{value}</div>
+            </div>
+          </div>
+        ))}
+        <div style={{ marginLeft: 'auto', textAlign: 'right', fontSize: 19, fontWeight: 800, letterSpacing: '0.14em', color: accentOn(tone), lineHeight: '26px' }}>
+          ONE CODE.
+          <br />
+          ONE VISITOR.
+          <br />
+          ONE ENTRY.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Both apps are live, so the badges are a fact rather than a promise. */
+function StorePills({ tone }: { tone: Tone }) {
+  const dark = tone === 'lime' || tone === 'canvas' || tone === 'coral';
+  const bg = dark ? C.ink : C.white;
+  const fg = dark ? C.white : C.ink;
+  return (
+    <div style={{ display: 'flex', gap: 16 }}>
+      {['App Store', 'Google Play'].map((s) => (
+        <div key={s} style={{ display: 'flex', alignItems: 'center', gap: 12, background: bg, borderRadius: 999, padding: '15px 28px' }}>
+          <Icon name="store" size={26} color={fg} width={1.9} />
+          <div>
+            <div style={{ fontSize: 14, fontWeight: 700, letterSpacing: '0.12em', color: fg, opacity: 0.6 }}>GET IT ON</div>
+            <div style={{ fontSize: 23, fontWeight: 800, color: fg, marginTop: -1 }}>{s}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** The round stamp the colour-field reference puts in a bottom corner. */
+function Stamp({ text, tone }: { text: string; tone: Tone }) {
+  const bg = tone === 'lime' ? C.ink : C.lime;
+  const fg = tone === 'lime' ? C.lime : C.ink;
+  return (
+    <div style={{ width: 186, height: 186, borderRadius: 93, background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
+      <div style={{ fontSize: 27, fontWeight: 800, letterSpacing: '0.06em', color: fg, lineHeight: '31px' }}>
+        {text.split('\n').map((l) => (
+          <div key={l}>{l}</div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─── Phone screens, drawn flat ───────────────────────────────────────────────
+
+function ScreenCode() {
+  return (
+    <div style={{ height: '100%', background: C.canvas, padding: '96px 30px 0' }}>
+      <div style={{ fontSize: 19, fontWeight: 800, letterSpacing: '0.14em', color: C.muted }}>YOUR VISITOR CODE</div>
+      <div style={{ marginTop: 22, display: 'flex', gap: 9 }}>
+        {'K7Q2MX'.split('').map((ch, i) => (
+          <div key={i} style={{ width: 54, height: 72, borderRadius: 14, background: C.ink, color: C.lime, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 38, fontWeight: 800 }}>
+            {ch}
+          </div>
+        ))}
+      </div>
+      <div style={{ marginTop: 26, display: 'inline-block', padding: '10px 20px', borderRadius: 999, background: C.limeSoft, color: C.limeInk, fontSize: 19, fontWeight: 800 }}>
+        Expires 18:40
+      </div>
+      <div style={{ marginTop: 34, background: C.white, borderRadius: 24, padding: 24, border: `2px solid ${C.line}` }}>
+        <div style={{ fontSize: 18, fontWeight: 700, color: C.muted }}>For</div>
+        <div style={{ fontSize: 27, fontWeight: 800, marginTop: 4 }}>One visitor, one entry</div>
+        <div style={{ fontSize: 19, fontWeight: 600, color: C.muted, marginTop: 10, lineHeight: 1.45 }}>House 12. Sent by WhatsApp. Spent the moment it is used.</div>
+      </div>
+      <div style={{ marginTop: 26, height: 62, borderRadius: 31, background: C.ink, color: C.white, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 23, fontWeight: 800 }}>
+        Send to visitor
+      </div>
+    </div>
+  );
+}
+
+function ScreenVerdict() {
+  return (
+    <div style={{ height: '100%', background: C.ink, padding: '150px 30px 0', textAlign: 'center' }}>
+      <div style={{ width: 150, height: 150, borderRadius: 75, background: C.lime, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Icon name="check" size={82} color={C.ink} width={2.8} />
+      </div>
+      <div style={{ marginTop: 40, fontSize: 46, fontWeight: 800, color: C.white, letterSpacing: '-0.02em' }}>Let them in</div>
+      <div style={{ marginTop: 14, fontSize: 23, fontWeight: 600, color: C.muted2, lineHeight: 1.45 }}>
+        House 12 invited this visitor.
+        <br />
+        Code spent at 18:04.
+      </div>
+      <div style={{ marginTop: 34, display: 'inline-flex', alignItems: 'center', gap: 10, padding: '11px 22px', borderRadius: 999, background: C.ink3 }}>
+        <Icon name="wifiOff" size={21} color={C.coral} width={2.1} />
+        <span style={{ fontSize: 19, fontWeight: 800, color: C.coral }}>Checked offline</span>
+      </div>
+    </div>
+  );
+}
+
+function ScreenLog() {
+  const rows: [string, string, string][] = [
+    ['18:04', 'House 12', 'Allowed'],
+    ['17:41', 'House 07', 'Allowed'],
+    ['17:12', 'Unknown', 'Refused'],
+    ['16:58', 'House 21', 'Allowed'],
+    ['16:30', 'House 04', 'Allowed'],
+  ];
+  return (
+    <div style={{ height: '100%', background: C.canvas, padding: '96px 26px 0' }}>
+      <div style={{ fontSize: 19, fontWeight: 800, letterSpacing: '0.14em', color: C.muted }}>GATE LOG, TODAY</div>
+      <div style={{ marginTop: 20, background: C.white, borderRadius: 24, border: `2px solid ${C.line}`, overflow: 'hidden' }}>
+        {rows.map(([t, h, v], i) => (
+          <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '19px 20px', borderTop: i ? `2px solid ${C.field}` : undefined }}>
+            <div style={{ fontSize: 20, fontWeight: 800, color: C.muted, width: 62 }}>{t}</div>
+            <div style={{ fontSize: 22, fontWeight: 700, flex: 1 }}>{h}</div>
+            <div style={{ fontSize: 17, fontWeight: 800, padding: '6px 13px', borderRadius: 999, background: v === 'Refused' ? C.coralSoft : C.limeSoft, color: v === 'Refused' ? C.coralInk : C.limeInk }}>{v}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ marginTop: 22, fontSize: 19, fontWeight: 600, color: C.muted, lineHeight: 1.45 }}>Every attempt, refusals included, with the house that vouched.</div>
+      <div style={{ marginTop: 26, height: 60, borderRadius: 30, background: C.ink, color: C.white, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, fontSize: 22, fontWeight: 800 }}>
+        <Icon name="list" size={22} color={C.lime} width={2.1} />
+        Export the year
+      </div>
+    </div>
+  );
+}
+
+function ArtPhone({ art, scale = 0.62, style }: { art: Art; scale?: number; style?: React.CSSProperties }) {
+  if (art === 'none') return null;
+  return (
+    <Phone scale={scale} style={style} statusColor={art === 'verdict' ? C.white : undefined}>
+      {art === 'code' ? <ScreenCode /> : art === 'verdict' ? <ScreenVerdict /> : <ScreenLog />}
+    </Phone>
+  );
+}
+
+// ─── Seasonal ornaments ──────────────────────────────────────────────────────
+
+function Ornament({ kind }: { kind: 'wreath' | 'burst' | 'rule' }) {
+  if (kind === 'rule') {
+    return (
+      <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+        <div style={{ width: 120, height: 4, background: C.coral }} />
+        <div style={{ width: 86, height: 86, borderRadius: 26, background: C.lime, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <KeyGlyph size={56} color={C.ink} width={2.3} />
+        </div>
+        <div style={{ width: 120, height: 4, background: C.coral }} />
+      </div>
+    );
+  }
+  if (kind === 'burst') {
+    return (
+      <div style={{ position: 'relative', width: 300, height: 300, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        {Array.from({ length: 18 }, (_, i) => (
+          <div
+            key={i}
+            style={{
+              position: 'absolute', width: 9, height: i % 2 ? 42 : 66, borderRadius: 5,
+              background: i % 2 ? C.coral : C.lime,
+              transform: `rotate(${i * 20}deg) translateY(-${i % 2 ? 118 : 106}px)`,
+            }}
+          />
+        ))}
+        <div style={{ width: 150, height: 150, borderRadius: 75, background: C.lime, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <KeyGlyph size={94} color={C.ink} width={2.3} />
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div style={{ position: 'relative', width: 320, height: 320, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ position: 'absolute', inset: 0, borderRadius: 160, border: `20px solid ${C.lime}` }} />
+      {Array.from({ length: 10 }, (_, i) => (
+        <div
+          key={i}
+          style={{
+            position: 'absolute', width: 26, height: 26, borderRadius: 13, background: i % 2 ? C.coral : C.white,
+            transform: `rotate(${i * 36}deg) translateY(-160px)`,
+          }}
+        />
+      ))}
+      <div style={{ width: 128, height: 128, borderRadius: 40, background: C.coral, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <KeyGlyph size={78} color={C.white} width={2.3} />
+      </div>
+    </div>
+  );
+}
+
+// ─── Templates ───────────────────────────────────────────────────────────────
+
+/** kit's Logo paints a lime chip, which disappears on a lime or canvas ground. */
+function Mark({ tone }: { tone: Tone }) {
+  const onLight = tone !== 'ink';
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 13 }}>
+      <div style={{ width: 44, height: 44, borderRadius: 13, background: onLight ? C.ink : C.lime, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <KeyGlyph size={29} color={onLight ? C.lime : C.ink} width={2.2} />
+      </div>
+      <span style={{ fontWeight: 800, fontSize: 23, letterSpacing: '-0.02em', color: onPaper(tone) }}>myestateaccess</span>
+    </div>
+  );
+}
+
+function Head({ f, tone, size, upper }: { f: Flyer; tone: Tone; size: number; upper: boolean }) {
+  const lines = f.title.split('\n');
+  const from = f.accent ?? lines.length;
+  return (
+    <div style={{ fontSize: size, lineHeight: `${Math.round(size * 1.01)}px`, fontWeight: 800, letterSpacing: upper ? '-0.04em' : '-0.035em' }}>
+      {lines.map((l, i) => (
+        <div key={`${l}${i}`} style={{ color: i >= from ? accentOn(tone) : onPaper(tone) }}>
+          {upper ? l.toUpperCase() : l}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Kicker({ text, tone }: { text: string; tone: Tone }) {
+  return <div style={{ fontSize: 23, fontWeight: 800, letterSpacing: '0.2em', color: accentOn(tone), textAlign: 'right' }}>{text.toUpperCase()}</div>;
+}
+
+function Masthead({ f, tone, left = M }: { f: Flyer; tone: Tone; left?: number }) {
+  return (
+    <div style={{ position: 'absolute', left, top: 64, right: M, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 40 }}>
+      <Mark tone={tone} />
+      {f.kicker ? <Kicker text={f.kicker} tone={tone} /> : null}
+    </div>
+  );
+}
+
+function Poster({ f }: { f: Flyer }) {
+  const tone = f.tone ?? 'ink';
+  const fg = onPaper(tone);
+  const n = f.title.split('\n').length;
+  // Headlines are set as large as the longest line allows, not at one size:
+  // a five line title at 110 overflows the measure and silently wraps.
+  const size = f.size ?? (n >= 5 ? 86 : n === 4 ? 98 : 110);
+  const hasArt = !!f.art && f.art !== 'none';
+  const col = hasArt ? 470 : 660;
+  return (
+    <>
+      <Spine tone={tone} />
+      <Dots color={tone === 'ink' ? C.white : C.ink} />
+      <Masthead f={f} tone={tone} left={160} />
+
+      {hasArt ? (
+        <>
+          <Arch color={tone === 'lime' ? C.ink : C.lime} size={330} style={{ right: 56, bottom: 238 }} />
+          <ArtPhone art={f.art as Art} scale={0.52} style={{ position: 'absolute', right: 92, bottom: 220 }} />
+        </>
+      ) : null}
+
+      {/* Flow, not absolute placement: a headline that runs long pushes the
+          body and the list down instead of printing on top of them. */}
+      <div style={{ position: 'absolute', left: 160, right: M, top: 198, bottom: 246, display: 'flex', flexDirection: 'column' }}>
+        <Head f={f} tone={tone} size={size} upper />
+        {f.body ? (
+          <div style={{ marginTop: 34, width: col, fontSize: 29, lineHeight: 1.5, fontWeight: 600, color: tone === 'ink' ? C.muted2 : 'rgba(22,24,28,0.66)' }}>{f.body}</div>
+        ) : null}
+        {f.list ? (
+          <div style={{ marginTop: 'auto', paddingTop: 34, width: col }}>
+            <div style={{ width: 44, height: 4, background: accentOn(tone), marginBottom: 20 }} />
+            {f.list.map((l) => (
+              <div key={l} style={{ fontSize: hasArt ? 21 : 23, lineHeight: 1.25, fontWeight: 800, letterSpacing: '0.1em', color: fg, marginTop: 13 }}>
+                {l.toUpperCase()}
+              </div>
+            ))}
+          </div>
+        ) : null}
+      </div>
+
+      <FooterRow tone={tone} />
+    </>
+  );
+}
+
+function CardTpl({ f }: { f: Flyer }) {
+  const tone = f.tone ?? 'lime';
+  const fg = onPaper(tone);
+  // White on canvas (#fff on #f7f9fb) left the card with no visible edge.
+  const card = tone === 'canvas' ? C.field : 'rgba(255,255,255,0.46)';
+  const edge = tone === 'canvas' ? `2px solid ${C.line}` : undefined;
+  return (
+    <>
+      <Masthead f={f} tone={tone} />
+
+      <div style={{ position: 'absolute', left: M, right: M, top: 184, bottom: 318, background: card, border: edge, borderRadius: 54, padding: '56px 54px' }}>
+        <Head f={f} tone={tone} size={f.size ?? 70} upper={false} />
+        {f.body ? <div style={{ marginTop: 24, fontSize: 29, lineHeight: 1.5, fontWeight: 600, color: 'rgba(22,24,28,0.72)' }}>{f.body}</div> : null}
+        {f.list ? (
+          <div style={{ marginTop: 28 }}>
+            {f.list.map((l) => (
+              <div key={l} style={{ display: 'flex', gap: 16, alignItems: 'flex-start', marginTop: 16 }}>
+                <div style={{ width: 31, height: 31, borderRadius: 16, background: C.ink, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 3 }}>
+                  <Icon name="check" size={17} color={C.lime} width={3} />
+                </div>
+                <div style={{ fontSize: 27, lineHeight: 1.36, fontWeight: 700, color: fg }}>{l}</div>
+              </div>
+            ))}
+          </div>
+        ) : null}
+        {f.stores ? <div style={{ marginTop: 32 }}><StorePills tone={tone} /></div> : null}
+      </div>
+
+      {f.badge ? <div style={{ position: 'absolute', right: 108, bottom: 236 }}><Stamp text={f.badge} tone={tone} /></div> : null}
+      {f.art && f.art !== 'none' ? <ArtPhone art={f.art} scale={0.42} style={{ position: 'absolute', left: 120, bottom: 196 }} /> : null}
+      <FooterRow tone={tone} />
+    </>
+  );
+}
+
+function Layered({ f }: { f: Flyer }) {
+  const tone: Tone = 'ink';
+  const tags = f.tags ?? [];
+  return (
+    <>
+      <AbsoluteFill style={{ background: `linear-gradient(168deg, ${C.ink} 0%, #1b2430 58%, ${C.ink} 100%)` }} />
+      <AbsoluteFill style={{ background: 'radial-gradient(ellipse 62% 32% at 50% 64%, rgba(205,242,74,0.1) 0%, transparent 82%)' }} />
+
+      <Masthead f={f} tone={tone} />
+
+      {/* The tag chips sit *behind* the headline, as the reference poster runs
+          them: the chip peeks past the end of the word and the word stays
+          readable. In front, they delete whatever they land on. */}
+      <div style={{ position: 'absolute', left: M, right: M, top: 190 }}>
+        {tags.map((t) => (
+          <div
+            key={t.text}
+            style={{
+              position: 'absolute', zIndex: 1, top: t.top, left: t.left,
+              transform: `rotate(${t.rot}deg)`,
+              background: t.tone === 'coral' ? C.coral : t.tone === 'white' ? C.white : C.lime,
+              color: t.tone === 'coral' ? C.white : C.ink,
+              borderRadius: 14, padding: '9px 22px',
+              fontSize: 34, fontWeight: 800, letterSpacing: '-0.02em',
+              whiteSpace: 'nowrap',
+              boxShadow: '0 16px 36px rgba(0,0,0,0.42)',
+            }}
+          >
+            {t.text}
+          </div>
+        ))}
+        <div style={{ position: 'relative', zIndex: 2 }}>
+          <Head f={f} tone={tone} size={f.size ?? 84} upper={false} />
+        </div>
+      </div>
+
+      <ArtPhone art={f.art ?? 'verdict'} scale={0.47} style={{ position: 'absolute', right: 74, bottom: 256 }} />
+
+      {f.body ? (
+        <div style={{ position: 'absolute', left: M, top: 508, width: 580, fontSize: 28, lineHeight: 1.54, fontWeight: 600, color: C.muted2 }}>{f.body}</div>
+      ) : null}
+
+      <div
+        style={{
+          position: 'absolute', left: M, bottom: 258,
+          width: 476, height: 86, borderRadius: 43,
+          background: `linear-gradient(94deg, ${C.lime} 0%, #a8e02f 100%)`,
+          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14,
+          boxShadow: '0 22px 46px rgba(0,0,0,0.42)',
+        }}
+      >
+        <Icon name="key" size={29} color={C.ink} width={2.3} />
+        <span style={{ fontSize: 32, fontWeight: 800, color: C.ink, letterSpacing: '-0.02em' }}>{f.foot ?? 'Get the app'}</span>
+      </div>
+
+      <FooterRow tone={tone} />
+    </>
+  );
+}
+
+function Stat({ f }: { f: Flyer }) {
+  const tone: Tone = 'ink';
+  // The arch lives in the dead space under the copy, not behind it: at the top
+  // right it printed through the stat label and ate the contrast.
+  return (
+    <>
+      <Arch color={C.coral} size={318} style={{ right: -88, bottom: 238, opacity: 0.92 }} />
+      <Spine tone={tone} />
+      <Masthead f={f} tone={tone} left={160} />
+
+      <div style={{ position: 'absolute', left: 160, right: M, top: 196, bottom: 248, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div style={{ fontSize: (f.stat?.n.length ?? 2) > 4 ? 182 : 268, lineHeight: '0.86em', fontWeight: 800, letterSpacing: '-0.06em', color: C.lime }}>{f.stat?.n}</div>
+        <div style={{ marginTop: 24, width: 600, fontSize: 27, lineHeight: 1.36, fontWeight: 800, letterSpacing: '0.13em', color: C.white }}>{f.stat?.label.toUpperCase()}</div>
+        <div style={{ marginTop: 52 }}>
+          <Head f={f} tone={tone} size={f.size ?? 78} upper />
+        </div>
+        {f.body ? <div style={{ marginTop: 32, width: 620, fontSize: 28, lineHeight: 1.52, fontWeight: 600, color: C.muted2 }}>{f.body}</div> : null}
+      </div>
+
+      <FooterRow tone={tone} />
+    </>
+  );
+}
+
+function Season({ f }: { f: Flyer }) {
+  const tone = f.tone ?? 'ink';
+  const kind = f.art === 'code' ? 'burst' : f.art === 'log' ? 'rule' : 'wreath';
+  return (
+    <>
+      <AbsoluteFill style={{ background: tone === 'ink' ? `radial-gradient(ellipse 80% 50% at 50% 42%, #1e2731 0%, ${C.ink} 76%)` : paper(tone) }} />
+      <div style={{ position: 'absolute', left: M, top: 64, right: M, display: 'flex', justifyContent: 'center' }}>
+        <Mark tone={tone} />
+      </div>
+
+      <div style={{ position: 'absolute', left: M, right: M, top: 190, bottom: 252, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
+        <Ornament kind={kind as 'wreath' | 'burst' | 'rule'} />
+        {f.kicker ? <div style={{ marginTop: 44 }}><Kicker text={f.kicker} tone={tone} /></div> : null}
+        <div style={{ marginTop: 22 }}>
+          <Head f={f} tone={tone} size={f.size ?? 118} upper />
+        </div>
+        {f.body ? (
+          <div style={{ marginTop: 32, maxWidth: 760, fontSize: 28, lineHeight: 1.52, fontWeight: 600, color: tone === 'ink' ? C.muted2 : 'rgba(22,24,28,0.7)' }}>{f.body}</div>
+        ) : null}
+      </div>
+
+      <FooterRow tone={tone} />
+    </>
+  );
+}
+
+// ─── The set ─────────────────────────────────────────────────────────────────
+
+export function FlyerCard({ index }: { index: number }) {
+  const f = FLYERS[index];
+  const tone = f.tone ?? (f.tpl === 'card' ? 'lime' : 'ink');
+  return (
+    <AbsoluteFill style={{ fontFamily: FONT, backgroundColor: paper(tone), color: onPaper(tone) }}>
+      {f.tpl === 'poster' ? <Poster f={f} /> : null}
+      {f.tpl === 'card' ? <CardTpl f={f} /> : null}
+      {f.tpl === 'layered' ? <Layered f={f} /> : null}
+      {f.tpl === 'stat' ? <Stat f={f} /> : null}
+      {f.tpl === 'season' ? <Season f={f} /> : null}
+    </AbsoluteFill>
+  );
+}
+
+/**
+ * December and January, in posting order. Each row is one scheduled post;
+ * the copy that goes in the caption lives in marketing/dec-jan-calendar.md.
+ *
+ * The brief every one of these is written against: say something a resident
+ * or an exco can use even if they never buy anything. The product is the
+ * answer to the post, never the subject of it.
+ */
+export const FLYERS: Flyer[] = [
+  // ── December: the month the gate is busiest ──
+  {
+    id: 'mea-dec-01-busiest-month',
+    tpl: 'poster',
+    tone: 'ink',
+    kicker: 'December at the gate',
+    title: 'THE BUSIEST\nMONTH OF\nTHE YEAR\nAT YOUR GATE.',
+    accent: 3,
+    body: 'Lagos State alone has run more than thirty public events between 1 December and New Year’s Day. Every one of them ends with somebody arriving at a barrier.',
+    list: ['More visitors', 'More deliveries', 'More short lets', 'Same one shared code'],
+    art: 'log',
+  },
+  {
+    id: 'mea-dec-02-five-questions',
+    tpl: 'card',
+    tone: 'lime',
+    kicker: 'Before the parties start',
+    title: 'Five questions to\nask your estate\nthis month.',
+    body: 'If the gate cannot answer these, December is going to be a long month.',
+    list: [
+      'Who is allowed to approve a visitor?',
+      'How long does a code stay valid?',
+      'What happens when the network drops?',
+      'Who is on duty on the 25th and the 1st?',
+      'Can the log say which house let someone in?',
+    ],
+    badge: 'SAVE\nTHIS',
+  },
+  {
+    id: 'mea-dec-03-short-lets',
+    tpl: 'layered',
+    kicker: 'Short lets',
+    title: 'Your neighbour’s\nguest is your\ngate’s problem.',
+    accent: 2,
+    tags: [
+      { text: 'Nightly', top: -16, left: 622, rot: -7 },
+      { text: 'Unknown', top: 178, left: 604, rot: 6, tone: 'coral' },
+    ],
+    body: 'Lagos consumer protection warned in November about fake listings and deceptive short let adverts this season. The estate does not have to police the booking. It does have to know who is at the barrier and which house vouched for them.',
+    art: 'log',
+    foot: 'See how it works',
+  },
+  {
+    id: 'mea-dec-04-locking-up',
+    tpl: 'poster',
+    tone: 'canvas',
+    kicker: 'Travelling for Christmas',
+    title: 'TELL THE\nGATE BEFORE\nYOU LOCK UP.',
+    accent: 2,
+    body: 'The US Mission’s holiday advisory names home burglary as a December risk, because the houses worth watching are the ones whose owners have travelled.',
+    list: ['The dates you are away', 'Who may enter, who may not', 'Any artisan or cleaner due', 'A second number that answers', 'Nothing in the group chat'],
+    art: 'verdict',
+  },
+  {
+    id: 'mea-dec-05-eleven-pm',
+    tpl: 'stat',
+    kicker: 'The December call',
+    stat: { n: '11:04', label: 'The call you should not be getting' },
+    title: 'THE GATE IS\nRINGING YOU\nAGAIN.',
+    accent: 2,
+    body: 'A phone call is not security. It is the estate asking a resident to do the security themselves, from bed, at 11pm. Every call is a decision made on a guess about a voice.',
+  },
+  {
+    id: 'mea-dec-06-deliveries',
+    tpl: 'poster',
+    tone: 'ink',
+    kicker: 'December traffic',
+    title: 'IT IS NOT\nTHE GUESTS.\nIT IS THE\nDELIVERIES.',
+    accent: 2,
+    body: 'Riders, artisans, hampers and the man who came to fix the generator. They arrive all day, they are expected by one house, and almost no estate gives them anything to show at the gate.',
+    list: ['One code per delivery', 'Spent on arrival', 'Tied to the house'],
+    art: 'code',
+  },
+  {
+    id: 'mea-dec-07-guard-christmas',
+    tpl: 'card',
+    tone: 'coral',
+    kicker: 'The 25th',
+    title: 'Somebody is\nworking Christmas\nDay at your gate.',
+    body: 'Three things worth doing before the day, none of which cost anything.',
+    list: [
+      'Put the roster in writing, not in one person’s head',
+      'Make sure whoever is on duty can reach a committee member',
+      'Say thank you properly, in person, on the day',
+    ],
+    badge: 'FOR\nTHE\nEXCO',
+  },
+  {
+    id: 'mea-dec-08-christmas',
+    tpl: 'season',
+    tone: 'ink',
+    kicker: 'From all of us',
+    title: 'MERRY\nCHRISTMAS',
+    accent: 1,
+    body: 'To every resident expecting people today, every exco that spent the year chasing things nobody thanked them for, and every guard standing at a barrier while the rest of us eat. May your gate be quiet and your visitors expected.',
+  },
+  {
+    id: 'mea-dec-09-between-the-years',
+    tpl: 'layered',
+    kicker: '26 to 31 December',
+    title: 'The week nobody\nknows who is\non duty.',
+    accent: 2,
+    tags: [{ text: 'Who?', top: 104, left: 566, rot: -8, tone: 'coral' }],
+    body: 'Shifts get swapped, somebody travels, a cousin stands in. It is the one week of the year when the person at your gate may not be the person on the roster, and the handover is usually a sentence said out loud and never written down.',
+    art: 'verdict',
+    foot: 'Fix the handover',
+  },
+  {
+    id: 'mea-dec-10-the-log',
+    tpl: 'stat',
+    kicker: 'What December leaves behind',
+    stat: { n: 'JAN', label: 'When somebody asks for the log' },
+    title: 'EVERY ROW\nSAYS THE\nSAME CODE.',
+    accent: 2,
+    body: 'If anything happens this month, the question in January is who was let in and by whom. A log of one shared code repeated four hundred times cannot answer it, and that is the moment the exco finds out.',
+  },
+  {
+    id: 'mea-dec-11-new-year-eve',
+    tpl: 'season',
+    tone: 'ink',
+    kicker: '31 December',
+    title: 'ONE LAST\nCODE FOR\n2026.',
+    accent: 2,
+    art: 'code',
+    body: 'Thank you for a year of letting us argue with the way estate gates work. Whatever tonight looks like at your barrier, we hope everyone who turns up was invited.',
+  },
+
+  // ── January: the month the estate resets ──
+  {
+    id: 'mea-jan-01-new-year',
+    tpl: 'season',
+    tone: 'ink',
+    kicker: '1 January 2027',
+    title: 'HAPPY\nNEW YEAR',
+    accent: 1,
+    art: 'code',
+    body: 'A new year of dues, a new exco in a lot of estates, and the same gate. One resolution worth making: by December, your estate should be able to say who came in, when, and which house let them in.',
+  },
+  {
+    id: 'mea-jan-02-reset',
+    tpl: 'card',
+    tone: 'lime',
+    kicker: 'The January reset',
+    title: 'Seven things to\nfix at your gate\nbefore February.',
+    body: 'None of these need a budget. Most need one meeting.',
+    list: [
+      'Write the visitor policy down, on one page',
+      'Stop posting a daily code to the group',
+      'Put the guard roster in writing',
+      'Agree who may approve a visitor',
+      'Decide what happens when the network drops',
+      'Start a log that records refusals too',
+      'Set the date of the AGM now, not in March',
+    ],
+    badge: 'SAVE\nTHIS',
+  },
+  {
+    id: 'mea-jan-03-service-charge',
+    tpl: 'poster',
+    tone: 'canvas',
+    kicker: 'Service charge season',
+    title: 'ESTATES DO\nNOT COLLECT\nLATE BECAUSE\nPEOPLE ARE\nBROKE.',
+    accent: 3,
+    size: 92,
+    body: 'They collect late because a resident cannot see what they owe, cannot see what last year paid for, and has to ask a neighbour for an account number.',
+    art: 'code',
+  },
+  {
+    id: 'mea-jan-04-four-questions',
+    tpl: 'layered',
+    kicker: 'Your 2026 gate log',
+    title: 'Four questions\na gate log\nmust answer.',
+    accent: 2,
+    tags: [{ text: 'Who?', top: -12, left: 626, rot: -8 }],
+    body: 'Who came in. What time. Which house vouched for them. And which entries were refused, with the reason. A log that cannot answer all four is a list, not a record, and it will not hold up the day it matters.',
+    art: 'log',
+    foot: 'See a real log',
+  },
+  {
+    id: 'mea-jan-05-agm',
+    tpl: 'card',
+    tone: 'coral',
+    kicker: 'AGM season',
+    title: 'The AGM is won\nin the weeks\nbefore it.',
+    body: 'Most AGMs do not go badly because the exco did a bad job. They go badly because the exco cannot prove it did a good one. Have these ready before you stand up.',
+    list: [
+      'Service charge collected, house by house',
+      'What the money actually went on',
+      'Who is owing, and for how long',
+      'The gate log for the year',
+      'A handover file the next exco can open',
+    ],
+  },
+  {
+    id: 'mea-jan-06-new-exco',
+    tpl: 'poster',
+    tone: 'ink',
+    kicker: 'New exco',
+    title: 'FIVE THINGS\nTO ASK FOR\nON DAY ONE.',
+    accent: 2,
+    body: 'If any of it lives in one person’s phone, it is already lost. Ask for it in the first week, while the goodwill of the handover is still there.',
+    list: ['The bank mandate', 'The resident list', 'The arrears ageing', 'The guard roster', 'The gate log'],
+    art: 'log',
+  },
+  {
+    id: 'mea-jan-07-arrears',
+    tpl: 'stat',
+    kicker: 'Arrears',
+    stat: { n: '18', label: 'Months owing is not three months owing' },
+    title: 'BRING THE\nAGEING, NOT\nJUST THE NAMES.',
+    accent: 2,
+    size: 74,
+    body: 'Three months behind is a reminder. Eighteen months behind is a conversation, and possibly a legal one. Reading out a single list of debtors turns both into the same argument, and the AGM into a four hour meeting.',
+  },
+  {
+    id: 'mea-jan-08-what-for',
+    tpl: 'card',
+    tone: 'canvas',
+    kicker: 'Why people pay late',
+    title: 'Residents do not\nhate paying dues.\nThey hate not\nknowing what for.',
+    body: 'Three things that move collection more than any threat ever has.',
+    list: [
+      'A bill that says what the money buys',
+      'A reminder that arrives before the date, not after',
+      'A receipt the resident can keep',
+    ],
+    stores: true,
+  },
+  {
+    id: 'mea-jan-09-december-gaps',
+    tpl: 'poster',
+    tone: 'ink',
+    kicker: 'January',
+    title: 'JANUARY IS\nWHEN DECEMBER’S\nGAPS SHOW UP.',
+    accent: 2,
+    size: 86,
+    body: 'The incident is reported in January. The insurance question comes in January. The resident who wants to know how somebody got in asks in January. All of it is answered from a record that was either kept last month or was not.',
+    art: 'log',
+  },
+  {
+    id: 'mea-jan-10-offline',
+    tpl: 'layered',
+    kicker: 'No network',
+    title: 'A network outage\nshould never be\na gate outage.',
+    accent: 2,
+    tags: [{ text: 'Offline', top: 180, left: 652, rot: 7, tone: 'coral' }],
+    body: 'When the data goes, most gates fall back to a phone call, which is to say they fall back to nothing. The guard’s phone should already hold the estate’s live codes, check them on the device, and upload the entry when signal returns.',
+    art: 'verdict',
+    foot: 'Watch it work',
+  },
+  {
+    id: 'mea-jan-11-visitor-policy',
+    tpl: 'card',
+    tone: 'lime',
+    kicker: 'One page',
+    title: 'Write your estate’s\nvisitor policy\nin one page.',
+    body: 'Six clauses. Nothing else is needed, and anything longer will not be read.',
+    list: [
+      'Only a resident may invite a visitor',
+      'An invitation is for one visitor, one entry',
+      'Access expires on its own, within hours',
+      'The guard records every attempt, refusals included',
+      'No code is ever posted to a group chat',
+      'The committee may cancel any invitation',
+    ],
+    badge: 'ONE\nPAGE',
+  },
+  {
+    id: 'mea-jan-12-diaspora',
+    tpl: 'poster',
+    tone: 'canvas',
+    kicker: 'If you own a house you do not live in',
+    title: 'YOUR TENANT\nIS NOT YOUR\nSECURITY\nPOLICY.',
+    accent: 2,
+    body: 'You are billed for the service charge, you carry the risk if something happens, and you hear about the gate last. The estate’s record should be something you can read from anywhere, not something you ring someone to ask about.',
+    art: 'code',
+  },
+  {
+    id: 'mea-jan-13-shift-change',
+    tpl: 'stat',
+    kicker: 'Shift change',
+    stat: { n: '10 min', label: 'The riskiest ten minutes at any gate' },
+    title: 'THE HANDOVER\nIS WHERE IT\nGOES WRONG.',
+    accent: 2,
+    size: 74,
+    body: 'One guard leaves, another arrives, and everything the first one knew walks out with him. Who was expected. Who was turned away and why. Who said they would be back. If that lives in a conversation, it does not survive the shift.',
+  },
+  {
+    id: 'mea-jan-14-new-month',
+    tpl: 'season',
+    tone: 'ink',
+    kicker: 'New month',
+    title: 'FEBRUARY.\nSAME GATE.\nBETTER YEAR.',
+    accent: 2,
+    size: 96,
+    art: 'log',
+    body: 'January was for deciding. February is for the boring part: the policy on one page, the roster in writing, the log that records refusals. Pick one and do it before the month is out.',
+  },
+];
