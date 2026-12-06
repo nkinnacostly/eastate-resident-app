@@ -87,7 +87,7 @@ function CallScreen({ failAt }: { failAt: number }) {
 function Problem() {
   return (
     <Beside
-      left={<Copy icon="phone" kicker="The gate today" title="The guard calls. Nobody answers." size={66} body="The visitor waits. The visitor book fills with names nobody can check." />}
+      left={<Copy icon="phone" kicker="The gate today" title="The guard calls. Nobody answers." size={66} body="One shared code in the group chat was meant to prevent this. The visitor at the barrier was never in the group." />}
       right={<Phone scale={0.84} delay={6}><CallScreen failAt={150} /></Phone>}
     />
   );

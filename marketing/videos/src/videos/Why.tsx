@@ -24,11 +24,11 @@ function TheGateToday() {
     <Scene>
       <Frame style={{ justifyContent: 'center', gap: 18 }}>
         <Kicker delay={2}>The gate today</Kicker>
-        <Title text="Trust, phone calls and a notebook." size={80} delay={6} style={{ marginBottom: 24 }} />
-        <Problem text="A visitor gives any name they like." delay={34} />
-        <Problem text="The guard phones a resident who doesn't pick up." delay={70} />
-        <Problem text="A visitor book nobody can search." delay={106} />
-        <Problem text="Standing passes that never expire." delay={142} />
+        <Title text="One shared code and a phone call." size={80} delay={6} style={{ marginBottom: 24 }} />
+        <Problem text="One code in the group chat, good till midnight." delay={34} />
+        <Problem text="Everybody has it, and whoever they forwarded it to." delay={70} />
+        <Problem text="The guard still phones a resident who doesn't pick up." delay={106} />
+        <Problem text="A gate log where every entry is the same code." delay={142} />
       </Frame>
     </Scene>
   );
