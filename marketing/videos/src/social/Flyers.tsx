@@ -1160,4 +1160,62 @@ export const FLYERS: Flyer[] = [
     ],
     badge: 'END OF\nMONTH',
   },
+
+  // ── The four days before the run starts: 8, 10, 11 and 12 December ──
+  // The calendar opened on the 13th because 7, 9 and 14 December were already
+  // taken by the Reels sitting in Buffer. That left four bare evenings in the
+  // week the season actually starts. Each of these is checked against the
+  // nineteen December flyers either side of it: standing access is not
+  // mea-dec-06-deliveries (that is one-off riders, this is the people who
+  // stopped being checked at all), the refusal flyer is about whether the
+  // guard may say no rather than mea-jan-27-refusals' record that he did, and
+  // the full-house flyer is the household count, not mea-jan-25-count-them's
+  // count of who holds the code.
+  {
+    id: 'mea-dec-20-standing-access',
+    tpl: 'poster',
+    tone: 'ink',
+    kicker: 'Standing access',
+    title: 'THE PEOPLE\nYOUR GATE\nSTOPPED\nCHECKING.',
+    accent: 3,
+    body: 'Every estate has a handful of people who stopped being checked because the guard recognises them. Recognition is not a record, and it leaves with the guard who recognised them.',
+    list: ['The cleaner who comes Tuesdays', 'The rider you wave straight in', 'The artisan who left in March', 'The driver who changed jobs'],
+    art: 'log',
+  },
+  {
+    id: 'mea-dec-21-your-own-gate',
+    tpl: 'layered',
+    kicker: 'At your own gate',
+    title: 'Nobody should\nhave to argue\nto come in.',
+    accent: 2,
+    tags: [
+      { text: 'Engine on', top: 16, left: 706, rot: -7 },
+      { text: 'Four minutes', top: 146, left: 648, rot: 6, tone: 'coral' },
+    ],
+    body: 'Your friend is at the barrier explaining who they are to a man who does not know you either, and you are on the phone asking a favour at your own front door. It is too small to complain about and too embarrassing to forget.',
+    art: 'verdict',
+    foot: 'Send a code instead',
+  },
+  {
+    id: 'mea-dec-22-can-he-say-no',
+    tpl: 'poster',
+    tone: 'coral',
+    kicker: 'Authority at the barrier',
+    title: 'CAN YOUR\nGUARD\nACTUALLY\nSAY NO?',
+    accent: 3,
+    body: 'Logging a refusal is the easy half. The hard half is whether the man at the barrier is allowed to refuse at all, and who stands behind him at 9pm when the person he turned away is a resident\u2019s brother.',
+    list: ['Who may he refuse?', 'Who does he call first?', 'Who backs him afterwards?', 'Where is any of it written?'],
+    // 'verdict' draws a green “Let them in”, which argues the opposite of the
+    // headline. The log art carries a refused row, so it argues with it.
+    art: 'log',
+  },
+  {
+    id: 'mea-dec-23-fuller-than-the-list',
+    tpl: 'stat',
+    kicker: 'December arithmetic',
+    stat: { n: '+6', label: 'Extra people, on no list' },
+    title: 'THE HOUSE IS\nFULLER THAN\nTHE LIST.',
+    accent: 2,
+    body: 'Children home from school, relatives staying a fortnight, a cousin on the sofa. The estate\u2019s record still holds one household and one phone number, so every one of them arrives at the barrier as a stranger.',
+  },
 ];
